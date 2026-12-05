@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Lightweight makeglossaries wrapper invoking makeindex for .glo / .acn files."""
+import os
+import subprocess
+import sys
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    out_dir = "."
+    for i, a in enumerate(sys.argv[1:]):
+        if a == "-d" and i + 2 < len(sys.argv):
+            out_dir = sys.argv[i + 2]
+    if not args:
+        sys.exit(0)
+    stem = os.path.splitext(args[-1])[0]
+    base = os.path.join(out_dir, os.path.basename(stem)) if out_dir != "." else stem
+    ist = base + ".ist"
+    rc = 0
+    for src_ext, out_ext, log_ext in ((".glo", ".gls", ".glg"), (".acn", ".acr", ".alg")):
+        if os.path.exists(base + src_ext):
+            cmd = ["makeindex"]
+            if os.path.exists(ist):
+                cmd += ["-s", ist]
+            cmd += ["-t", base + log_ext, "-o", base + out_ext, base + src_ext]
+            r = subprocess.run(cmd)
+            rc = rc or r.returncode
+    sys.exit(rc)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeXPad v4.0</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B365D'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='15' fill='white' text-anchor='middle'%3ETP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/cm/codemirror.css">
+<link rel="stylesheet" href="vendor/cm/addon/dialog/dialog.css">
+<link rel="stylesheet" href="vendor/cm/addon/hint/show-hint.css">
+<link rel="stylesheet" href="vendor/cm/addon/fold/foldgutter.css">
+<link rel="stylesheet" href="vendor/cm/addon/search/matchesonscrollbar.css">
+<link rel="stylesheet" href="vendor/cm/theme/material-darker.css">
+<link rel="stylesheet" href="vendor/cm/theme/monokai.css">
+<link rel="stylesheet" href="vendor/cm/theme/solarized.css">
+<link rel="stylesheet" href="vendor/cm/theme/dracula.css">
+<link rel="stylesheet" href="vendor/cm/theme/eclipse.css">
+<link rel="stylesheet" href="vendor/cm/theme/idea.css">
+<link rel="stylesheet" href="vendor/cm/theme/nord.css">
+<link rel="stylesheet" href="css/style.css?v=4.3.0">
+</head>
+<body>
+
+<!-- ======================= PROJECTS HOME ======================= -->
+<div id="home">
+  <header class="home-head">
+    <div class="brand"><span class="logo">TP</span> TeXPad <small>Overleaf-grade doctoral LaTeX studio · <span id="brandVersion">TeXPad v4.0 · 44-Gate Royal Academic</span></small></div>
+    <div class="spacer"></div>
+    <button class="btn grammarly-pill" id="btnHomeGrammarly" title="Grammarly-Pro 4-Pillar Writing Inspector, Token-Shielded Corrector &amp; Read-Only Paragraph AI/Authorship Origin Detector">✨ Grammarly AI</button>
+    <button class="btn swarm-pill" id="btnHomeSwarm" title="Autonomous 24×7 Multi-Agent Swarm Guardian &amp; Shared Message Board">🐝 Swarm 24×7</button>
+    <button class="btn orchestra-pill" id="btnHomeOrchestra" title="Google PaperOrchestra 5-Agent Drafting, PaperBanana Plots &amp; PaperWritingBench Studio">🎼 PaperOrchestra</button>
+    <button class="btn toolgrad-pill" id="btnHomeToolGrad" title="ToolGrad (ACL Findings 2026 · arXiv:2508.04086) Answer-First Tool Chain &amp; Textual-Gradient Dataset Studio">🔧 ToolGrad</button>
+    <button class="btn toolgrad-pill" id="btnHomeGraphEng" title="Graph Engineering (arXiv:2608.21156) &amp; Gravitas 6-Invariant Evidence Runtime">🕸 Graph &amp; Gravitas</button>
+    <button class="btn shodhganga-pill" id="btnHomeShodhganga" title="UGC 2018 Shodhganga Level-0 &amp; e-ShodhSindhu One-Step Corrector + ETD Packager">🏛 Shodhganga &amp; ShodhSindhu 1-Step</button>
+    <button class="btn turnitin-pill" id="btnHomeTurnitin" title="Unlimited Turnitin-Grade AI &amp; Plagiarism Detector + Auto-Corrector">🛡 Turnitin AI &amp; Plag Studio</button>
+    <button class="btn standards-pill" id="btnHomeStandards" title="TeXPad v4.0 Standards Constitution: 44 governance gates, Ryne stylometric formulas, Assertion-Evidence PowerPoint rubric &amp; Royal Academic palette">📘 v4.0 Standards</button>
+    <button class="btn" id="homeTheme" title="Toggle dark mode">☾ Theme</button>
+  </header>
+  <div class="home-body">
+    <section class="roadmap-ribbon" id="roadmapRibbon">
+      <div class="roadmap-head">
+        <div class="roadmap-title-wrap">
+          <span class="roadmap-seal">IITG</span>
+          <div>
+            <div class="roadmap-title">Doctoral Programme &amp; International Conference Roadmap</div>
+            <div class="roadmap-sub" id="homeReadySummary">Loading live portfolio readiness · 100% Pure Computational ([A]/[C]/[S]) · Royal Academic Palette (0 Black · ≥12pt)…</div>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <a class="btn" id="btnMetricsHub" href="/api/portfolio-metrics.html" target="_blank" rel="noopener" title="Open Corpus Telemetry &amp; Unified Deduplicated Master .bib Hub">📚 Metrics &amp; .bib</a>
+        <a class="btn" id="btnTraceMatrix" href="/api/portfolio-matrix.html" target="_blank" rel="noopener" title="Open Four-Stratum Objective ↔ Chapter ↔ IEEE Paper ↔ Poster Traceability Matrix">🧭 Traceability Matrix</a>
+        <a class="btn" id="btnExportDossier" href="/api/portfolio-dossier.html" target="_blank" rel="noopener" title="Open printable IIT Guwahati 37-Manuscript Doctoral Portfolio &amp; 44-Gate Governance Dossier">📜 Doctoral Dossier</a>
+        <button class="btn verify-portfolio-btn" id="btnVerifyPortfolio" title="Run portfolio-wide 44-Gate integrity, scope, palette &amp; compiled PDF readiness check">✓ Verify Entire Portfolio</button>
+        <button class="btn roadmap-toggle-btn" id="btnToggleRoadmap" title="Collapse or expand roadmap milestones">▾ Hide Roadmap</button>
+      </div>
+      <div class="roadmap-grid" id="roadmapGrid">
+        <div class="roadmap-step" data-ms-jump="sem5" data-cat-jump="reports" title="Click to filter Semester 5 SoAS deliverables (click again to reset)">
+          <div class="rm-top"><span class="rm-phase">Sem 5</span><span class="rm-date">Jul–Nov 2026</span></div>
+          <div class="rm-main">SoAS Master Report (252 pp) + Seminar Slides</div>
+          <div class="rm-tag">Literature Review &amp; Proposed Objectives Only · 0 Results</div>
+        </div>
+        <div class="roadmap-step poster" data-ms-jump="poster01" data-cat-jump="posters" title="Click to filter Poster 01 — IEEE BHI (click again to reset)">
+          <div class="rm-top"><span class="rm-phase gold">Intl. Poster 01</span><span class="rm-date">Dec 2026</span></div>
+          <div class="rm-main">IEEE BHI Conference</div>
+          <div class="rm-tag">A0 Landscape · Biomedical &amp; Health Informatics</div>
+        </div>
+        <div class="roadmap-step" data-ms-jump="sem6" data-cat-jump="reports" title="Click to filter Semester 6 APR &amp; ISMB/ECCB deliverables (click again to reset)">
+          <div class="rm-top"><span class="rm-phase">Sem 6</span><span class="rm-date">Jan–Apr 2027</span></div>
+          <div class="rm-main">Annual Progress Report (APR) + Slides + Intl. Poster 02</div>
+          <div class="rm-tag">Unified SoAS Template · APR + ISMB/ECCB (Apr 2027)</div>
+        </div>
+        <div class="roadmap-step poster" data-ms-jump="poster03" data-cat-jump="posters" title="Click to filter Poster 03 — IEEE EMBC (click again to reset)">
+          <div class="rm-top"><span class="rm-phase gold">Intl. Poster 03</span><span class="rm-date">Jul 2027</span></div>
+          <div class="rm-main">IEEE EMBC Conference</div>
+          <div class="rm-tag">A0 Landscape · Engineering in Medicine &amp; Biology</div>
+        </div>
+        <div class="roadmap-step crimson" data-ms-jump="sem7" data-cat-jump="reports" title="Click to filter Semester 7 ACR, Synopsis, PhD Thesis &amp; Viva deliverables (click again to reset)">
+          <div class="rm-top"><span class="rm-phase crimson">Sem 7</span><span class="rm-date">Jul–Nov 2027</span></div>
+          <div class="rm-main">Intl. Poster 04 (Oct 2027, ACR) + PhD Synopsis + PhD Thesis + Viva Slides</div>
+          <div class="rm-tag">ACR Convergence + Doctoral Submission &amp; Viva</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-actions">
+      <button class="btn primary" id="btnNewProject">＋ New project</button>
+      <label class="btn">⇪ Import (.zip)<input type="file" id="zipInput" accept=".zip" hidden></label>
+      <span class="kpi-chip" id="projectCountBadge" style="padding:4px 10px">37 Manuscripts</span>
+      <div class="spacer"></div>
+      <select id="projectSort" class="input" style="width:auto;min-width:175px" title="Sort portfolio view">
+        <option value="order">Sort: Doctoral Order</option>
+        <option value="recent">Sort: Recently Modified</option>
+        <option value="pages">Sort: Volume (Pages ↓)</option>
+        <option value="alpha">Sort: Title (A → Z)</option>
+      </select>
+      <input id="projectFilter" class="input" placeholder="Filter manuscripts, milestones, MTP, posters…">
+      <button class="btn" id="btnCorpusSearch" title="Full-text search across all portfolio manuscripts (.tex &amp; .bib)">🔍 Search Corpus</button>
+    </div>
+    <div class="cat-tabs" id="homeCatTabs">
+      <button data-cat="all" class="active">All Manuscripts</button>
+      <button data-cat="starred">★ Starred</button>
+      <button data-cat="mtp">MTP</button>
+      <button data-cat="reports">Thesis &amp; Reports</button>
+      <button data-cat="posters">Intl. Posters</button>
+      <button data-cat="papers">IEEE Papers</button>
+      <button data-cat="reviews">Reviews &amp; Studies</button>
+      <button data-cat="slides">Slides &amp; PPTX</button>
+      <button data-cat="volumes">Master Volumes</button>
+    </div>
+    <table class="projects">
+      <thead><tr><th style="width:34px"></th><th>Manuscript &amp; Doctoral Milestone</th><th>Category</th><th>Root Target</th><th>Compiled Volume</th><th>Updated</th><th style="text-align:right">Actions</th></tr></thead>
+      <tbody id="projectList"></tbody>
+    </table>
+    <div id="sysStatus" class="sys-status"></div>
+  </div>
+</div>
+
+<!-- ======================= EDITOR IDE ======================= -->
+<div id="ide" hidden>
+  <header class="topbar">
+    <button class="btn ghost" id="btnHome" title="Back to all manuscripts">☰</button>
+    <span class="logo sm">TP</span>
+    <span id="projTitle" class="proj-title" title="Click to rename project"></span>
+    <span id="saveState" class="save-state">All changes saved</span>
+
+    <div class="target-bar" id="targetBar" title="Active root LaTeX target being compiled">
+      <span class="target-lbl">Target:</span>
+      <select id="targetSelect"></select>
+      <button class="icon target-pin" id="btnPinTarget" title="Pin target document (prevent auto-switching when opening other files)">📌</button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="layout-switch" id="layoutSwitch" title="Switch workspace layout">
+      <button data-layout="split" class="active" title="Split view (Code + PDF)">◫ Split</button>
+      <button data-layout="editor" title="Code editor only">✎ Code</button>
+      <button data-layout="pdf" title="PDF viewer only">📕 PDF</button>
+    </div>
+
+    <button class="btn ghost sm" id="btnSlideStudio" hidden title="Open Designer, 16:9 Slide Studio &amp; Viva FAQ Presenter">🎨 Designer &amp; Slides</button>
+    <button class="btn ghost sm" id="btnTopPptxAudit" hidden title="18-Dimension Scientific PowerPoint (PPTX) Audit">📊 PPTX Audit</button>
+    <button class="btn ghost sm" id="btnQuickOpen" title="Quick Open file (Cmd+P / Ctrl+P)">⌘P</button>
+
+    <button class="btn auto-pill on" id="btnAutoCompile" title="Toggle real-time live auto-compile on edit">⚡ Live: ON</button>
+
+    <div class="split">
+      <button class="btn compile" id="btnCompile" title="Save &amp; Recompile immediately (Cmd+S / Cmd+Enter)"><span class="ico">⟳</span> Recompile</button>
+      <button class="btn compile caret" id="btnCompileMenu" title="Compile options">▾</button>
+      <div class="menu" id="compileMenu">
+        <label><input type="checkbox" data-set="autoCompile"> Live auto-compile on edit</label>
+        <label><input type="checkbox" data-set="draft"> Fast draft mode (skip images)</label>
+        <label><input type="checkbox" data-set="stopOnError"> Halt on first error</label>
+        <hr>
+        <button data-act="force">Recompile from scratch (-g)</button>
+        <button data-act="clear">Clear cached build files</button>
+      </div>
+    </div>
+    <button class="btn danger" id="btnStop" hidden>■ Stop</button>
+    <button class="btn" id="btnLogs" title="Compile logs and diagnostics">Logs <span id="logBadge" class="badge" hidden></span></button>
+    <div class="split">
+      <button class="btn oneclick-pill" id="btnTopOneClick" title="1-Click Master Auto-Corrector (Cmd+Shift+K): Instantly fixes 4-Pillar Grammarly issues, <=34w long sentences, first-use acronyms, >=12pt math &amp; Royal Palette under Dual Token Shield + Auto-Recompiles">⚡ 1-Click Fix</button>
+      <button class="btn oneclick-pill caret" id="btnTopOneClickMenu" title="1-Click Corrector modes (Active File / Preserve Voice / Entire Project)">▾</button>
+      <div class="menu" id="oneClickMenu">
+        <button data-oc="master-file">⚡ 1-Click Master Fix (Active File / Selection + Recompile)</button>
+        <button data-oc="voice-file">🪶 1-Click Mechanics Only (Preserve Author Voice)</button>
+        <hr>
+        <button data-oc="master-project">📚 1-Click Master Fix Entire Project (.tex + .bib + Recompile)</button>
+        <button data-oc="voice-project">🪶 1-Click Mechanics Only — Entire Project</button>
+      </div>
+    </div>
+    <button class="btn grammarly-pill" id="btnTopGrammarly" title="Grammarly-Pro 4-Pillar Writing Inspector &amp; Paragraph AI Origin Detector">✨ Grammarly AI</button>
+    <button class="btn swarm-pill" id="btnTopSwarm" title="Autonomous 24×7 Multi-Agent Swarm Guardian">🐝 Swarm 24×7</button>
+    <button class="btn orchestra-pill" id="btnTopOrchestra" title="Google PaperOrchestra 5-Agent Drafting, PaperBanana Plots &amp; PaperWritingBench Studio">🎼 Orchestra</button>
+    <button class="btn toolgrad-pill" id="btnTopToolGrad" title="ToolGrad Answer-First Tool Chain &amp; Textual-Gradient Studio">🔧 ToolGrad</button>
+    <button class="btn toolgrad-pill" id="btnTopGraphEng" title="Graph Engineering DAG &amp; Gravitas 6-Invariant Stop Gate">🕸 Graph·Gravitas</button>
+    <button class="btn shodhganga-pill" id="btnTopShodhganga" title="UGC 2018 Shodhganga Level-0 &amp; e-ShodhSindhu One-Step Corrector + ETD Packager">🏛 Shodhganga 1-Step</button>
+    <button class="btn turnitin-pill" id="btnTopTurnitin" title="Unlimited Turnitin-Grade AI &amp; Plagiarism Detector + Auto-Corrector">🛡 Turnitin Studio</button>
+    <button class="btn" id="btnDownload" title="Download compiled PDF">⬇ PDF</button>
+    <button class="btn" id="btnDownloadDocx" title="Export &amp; Download Editable Microsoft Word (.docx)">📝 Word</button>
+    <div class="topmenu">
+      <button class="btn" id="btnMore">Menu ▾</button>
+      <div class="menu" id="moreMenu">
+        <button data-act="quickopen">Quick open file… (⌘P)</button>
+        <button data-act="wordcount">Word &amp; figure count</button>
+        <hr>
+        <button data-act="export_docx">📝 Export Editable Word Document (.docx)…</button>
+        <button data-act="vvi">🎯 Open VVI Viva &amp; Peer-Review Defense Q&amp;A…</button>
+        <button data-act="slidestudio">🎨 Open Designer, Slide Studio &amp; Viva FAQ…</button>
+        <button data-act="grammarly">✨ Grammarly AI 4-Pillar &amp; Authorship Studio…</button>
+        <button data-act="swarm">🐝 Autonomous 24×7 Swarm Studio…</button>
+        <button data-act="orchestra">🎼 PaperOrchestra 5-Agent Studio…</button>
+        <button data-act="toolgrad">🔧 ToolGrad Chain &amp; Dataset Studio…</button>
+        <button data-act="grapheng">🕸 Graph Engineering &amp; Gravitas Stop Gate…</button>
+        <button data-act="shodhganga">🏛 Shodhganga &amp; e-ShodhSindhu 1-Step Corrector…</button>
+        <button data-act="shodhganga_pack">📦 Export Shodhganga ETD Chapter Package (.zip)…</button>
+        <button data-act="glossary">🔤 Generate Sorted List of Abbreviations…</button>
+        <button data-act="turnitinstudio">🛡 Turnitin AI &amp; Plag Studio (Unlimited)…</button>
+        <button data-act="originality">🛡 Originality, De-AI &amp; 44-Gate Pre-Flight…</button>
+        <button data-act="bibdoctor">🩺 BibTeX &amp; e-ShodhSindhu Doctor…</button>
+        <button data-act="csv2table">▦ CSV / Excel → All-Borders Table…</button>
+        <button data-act="pptxaudit" id="btnMenuPptxAudit" hidden>📊 18-Dimension Scientific PPTX Audit…</button>
+        <button data-act="standards" id="btnMenuStandards">📘 TeXPad v4.0 Standards Constitution…</button>
+        <button data-act="pythonlab">🐍 Python Processing Lab…</button>
+        <hr>
+        <button data-act="history">History &amp; versions</button>
+        <button data-act="label">Label current version…</button>
+        <hr>
+        <button data-act="export">Download clean source (.zip)</button>
+        <button data-act="copy">Duplicate project</button>
+        <hr>
+        <button data-act="settings">Project settings…</button>
+        <button data-act="shortcuts">Keyboard shortcuts</button>
+      </div>
+    </div>
+    <button class="btn ghost" id="btnTheme" title="Toggle dark mode">☾</button>
+    <button class="btn ai" id="btnChat" title="Local AI assistant (Ctrl+Shift+A)">✦ AI</button>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <nav class="rail">
+      <button data-panel="files" class="active" title="Project files">📁</button>
+      <button data-panel="outline" title="Master document outline">☰</button>
+      <button data-panel="originality" title="Originality, Plagiarism, De-AI &amp; Pre-Flight Studio">🛡</button>
+      <button data-panel="python" title="Python Processing Lab, BibTeX Doctor &amp; Converters">🐍</button>
+      <button data-panel="search" title="Search &amp; replace in project (Ctrl+Shift+F)">🔍</button>
+      <button data-panel="symbols" title="Math &amp; LaTeX symbol palette">Σ</button>
+      <button data-panel="review" title="Review comments">💬</button>
+    </nav>
+
+    <aside id="sidebar">
+      <section class="panel" data-panel="files">
+        <div class="panel-head">
+          <span>Files</span>
+          <div class="spacer"></div>
+          <button class="icon" id="btnToggleBuild" title="Show/hide generated build files (.aux, .bbl, inline .pdf)">👁</button>
+          <button class="icon" id="btnNewFile" title="New file">＋📄</button>
+          <button class="icon" id="btnNewFolder" title="New folder">＋📁</button>
+          <label class="icon" title="Upload files">⇪<input type="file" id="uploadInput" multiple hidden></label>
+        </div>
+        <div class="tree-filter-wrap">
+          <input id="treeFilter" class="input sm-full" placeholder="Filter files… (⌘P to jump)">
+        </div>
+        <div id="fileTree" class="tree"></div>
+        <div class="panel-head sub">
+          <span>Outline</span>
+          <div class="spacer"></div>
+          <small id="outlineScopeHint" class="outline-scope"></small>
+        </div>
+        <div id="miniOutline" class="outline"></div>
+      </section>
+      <section class="panel" data-panel="outline" hidden>
+        <div class="panel-head">
+          <span>Document outline</span>
+          <div class="spacer"></div>
+          <button class="icon" id="btnRefreshOutline" title="Refresh master outline">⟳</button>
+        </div>
+        <div id="outline" class="outline"></div>
+      </section>
+      <section class="panel" data-panel="search" hidden>
+        <div class="panel-head"><span>Search project</span></div>
+        <div class="pad">
+          <input id="searchInput" class="input" placeholder="Find in all source files…">
+          <input id="replaceInput" class="input" style="margin-top:6px" placeholder="Replace with…">
+          <div class="row" style="margin-top:6px">
+            <label><input type="checkbox" id="searchCase"> Aa</label>
+            <label><input type="checkbox" id="searchRegex"> .*</label>
+            <div class="spacer"></div>
+            <button class="btn sm" id="btnReplaceAll">Replace all</button>
+          </div>
+        </div>
+        <div id="searchResults" class="results"></div>
+      </section>
+      <section class="panel" data-panel="symbols" hidden>
+        <div class="panel-head"><span>Symbols</span></div>
+        <input id="symbolFilter" class="input mx" placeholder="Filter symbols…">
+        <div id="symbolGrid" class="symbols"></div>
+      </section>
+      <section class="panel" data-panel="review" hidden>
+        <div class="panel-head"><span>Comments</span><div class="spacer"></div>
+          <label class="sm"><input type="checkbox" id="showResolved"> resolved</label></div>
+        <div class="pad hint">Select text in the editor and press <kbd>Ctrl+Alt+M</kbd> or right-click → Add comment.</div>
+        <div id="commentList" class="results"></div>
+      </section>
+
+      <!-- ============== ORIGINALITY, DE-AI & PRE-FLIGHT STUDIO ============== -->
+      <section class="panel" data-panel="originality" hidden>
+        <div class="panel-head">
+          <span>🛡 Originality &amp; De-AI</span>
+          <div class="spacer"></div>
+          <select id="auditScope" class="sm-select" title="Audit scope">
+            <option value="file">Active file</option>
+            <option value="target">Full manuscript</option>
+          </select>
+          <button class="icon" id="btnRunAudit" title="Run Originality, AI &amp; Pre-Flight scan">⟳</button>
+        </div>
+        <div class="studio-scroll">
+          <div class="score-grid" id="auditScores">
+            <div class="score-card"><small>Originality</small><b id="scOrig">—</b><span id="scOrigSub">Cross-corpus</span></div>
+            <div class="score-card"><small>Natural Prose</small><b id="scHuman">—</b><span id="scHumanSub">Burstiness</span></div>
+            <div class="score-card"><small>Readiness</small><b id="scReady">—</b><span id="scReadySub">44-gate engine</span></div>
+          </div>
+
+          <button class="btn grammarly-launch sm-full" id="btnOpenGrammarlyStudio" style="margin-bottom:6px">✨ Open Grammarly AI 4-Pillar &amp; Authorship Studio…</button>
+          <button class="btn shodhganga-launch sm-full" id="btnSidebarShodhganga" style="margin-bottom:6px">🏛 Shodhganga &amp; e-ShodhSindhu 1-Step Corrector…</button>
+          <button class="btn turnitin-launch sm-full" id="btnSidebarTurnitin">🛡 Open Unlimited Turnitin AI &amp; Plag Studio…</button>
+
+          <div class="turnitin-filters">
+            <label title="Turnitin filter: ignore quoted text"><input type="checkbox" id="chkExQuotes"> Excl. Quotes</label>
+            <label title="Exclude companion PhD papers/reports in this workspace"><input type="checkbox" id="chkExCompanion"> Excl. Self-Corpus</label>
+          </div>
+
+          <div class="studio-box">
+            <div class="studio-box-title">✨ Scholarly Style &amp; Grammar Editor</div>
+            <select id="polishMode" class="input sm-full">
+              <option value="full_edit">Full Scholarly Edit (Grammar + Clarity + Concision + Consistency)</option>
+              <option value="grammar">Grammar &amp; Mechanics</option>
+              <option value="clarity">Clarity (Structure, ≤34w Split, Unclear References)</option>
+              <option value="concision">Concision (Filler, Hedging, Nominalisations)</option>
+              <option value="cliche_cleanup">Stock-Phrase / Cliché Clean-Up</option>
+              <option value="sentence_length">Split Sentences &gt; 34 Words</option>
+              <option value="consistency">Consistency (British/US Spelling, Ranges, Acronyms)</option>
+              <option value="typography">LaTeX Micro-Typography Only</option>
+            </select>
+            <div class="hint" style="margin:5px 0">🔒 Author-in-the-loop suggestions · Strictly shields <code>\cite</code>, <code>\ref</code>, <code>$math$</code>, commands &amp; numbers.</div>
+            <button class="btn primary sm-full" id="btnPolishPreview">✨ Review Suggestions &amp; Diff</button>
+          </div>
+
+          <div class="sub-tabs cols-4" id="auditTabs">
+            <button data-atab="ai" class="active">AI</button>
+            <button data-atab="plag">Overlap</button>
+            <button data-atab="lines">≤3L &amp; Σ</button>
+            <button data-atab="preflight">Gates</button>
+          </div>
+          <div id="auditTabBody" class="studio-list">
+            <div class="pad hint">Click <b>⟳</b> above to scan Originality, AI Clichés &amp; Submission Readiness.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== PYTHON PROCESSING LAB & POWER TOOLS ============== -->
+      <section class="panel" data-panel="python" hidden>
+        <div class="panel-head">
+          <span>🐍 Python &amp; Tools</span>
+          <div class="spacer"></div>
+          <button class="icon" id="btnRefreshPy" title="Refresh project .py scripts">⟳</button>
+        </div>
+        <div class="studio-scroll">
+          <div class="studio-box">
+            <div class="studio-box-title">▶ Python Manuscript Processor</div>
+            <select id="pyScriptSelect" class="input sm-full">
+              <option value="__preset_stats__">Preset: Manuscript Metrics &amp; Macro Summary</option>
+              <option value="__preset_floats__">Preset: Extract Equations, Figures &amp; Tables Index</option>
+              <option value="__preset_cites__">Preset: Citation Frequency &amp; Year Distribution</option>
+              <option value="__custom__">Custom Inline Python Scratchpad…</option>
+            </select>
+            <textarea id="pyScratchCode" class="input py-code" rows="6" hidden placeholder="import os, glob&#10;print('Running in:', os.getcwd())"></textarea>
+            <div class="row" style="margin-top:6px;gap:6px">
+              <button class="btn primary" style="flex:1" id="btnRunPython">▶ Run Python</button>
+              <button class="btn" id="btnOpenPyScript" title="Open selected .py file in editor" hidden>✎ Open</button>
+            </div>
+            <pre id="pyOutput" class="py-out" hidden></pre>
+          </div>
+
+          <div class="studio-box">
+            <div class="studio-box-title">🛠 1-Click Manuscript &amp; ETD Power Tools</div>
+            <div class="tool-stack">
+              <button class="btn oneclick-pill" id="btnToolOneClick">⚡ 1-Click Master Auto-Correct + Recompile</button>
+              <button class="btn primary" id="btnToolSwarm">🐝 Autonomous 24×7 Swarm Command Center</button>
+              <button class="btn primary" id="btnToolOrchestra">🎼 PaperOrchestra 5-Agent Studio</button>
+              <button class="btn primary" id="btnToolGrad">🔧 ToolGrad Answer-First Studio</button>
+              <button class="btn primary" id="btnToolGraphEng">🕸 Graph Engineering &amp; Gravitas Studio</button>
+              <button class="btn primary" id="btnToolShodhgangaOneStep">🏛 Shodhganga &amp; ShodhSindhu 1-Step Corrector</button>
+              <button class="btn" id="btnToolExportDocx">📝 Export Editable Word Document (.docx)</button>
+              <button class="btn" id="btnToolShodhgangaPack">📦 Export Shodhganga ETD Chapter Package (.zip)</button>
+              <button class="btn" id="btnToolShodhsindhu">📚 e-ShodhSindhu Consortium Reference Audit</button>
+              <button class="btn" id="btnToolGlossary">🔤 Auto-Generate Sorted List of Abbreviations</button>
+              <button class="btn" id="btnToolBibDoctor">🩺 BibTeX &amp; Citation Doctor (Auto-Fix)</button>
+              <button class="btn" id="btnToolCsvTable">▦ CSV / Excel → All-Borders Table</button>
+              <button class="btn" id="btnToolFormatTex">📐 Auto-Indent &amp; Format Active .tex</button>
+              <button class="btn" id="btnToolPreflightModal">✅ Full 44-Gate Submission Report</button>
+              <button class="btn" id="btnToolPptxAudit" hidden>📊 18-Dimension Scientific PPTX Audit</button>
+              <button class="btn" id="btnToolStandards">📘 TeXPad v4.0 Standards Constitution</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+    <div class="gutter" data-resize="sidebar"></div>
+
+    <section id="editorPane">
+      <div class="tabs" id="tabs"></div>
+      <div class="formatbar" id="formatbar">
+        <button data-fmt="undo" id="btnUndo" title="Undo (Cmd+Z / Ctrl+Z)" disabled>↶ Undo</button>
+        <button data-fmt="redo" id="btnRedo" title="Redo (Cmd+Shift+Z / Ctrl+Y)" disabled>↷ Redo</button>
+        <span class="fmt-sep"></span>
+        <button data-fmt="bold" title="Bold \textbf{} (Cmd+B)"><b>B</b></button>
+        <button data-fmt="italic" title="Italic \textit{} (Cmd+I)"><i>I</i></button>
+        <button data-fmt="underline" title="Underline \underline{}"><u>U</u></button>
+        <button data-fmt="mono" title="Monospace \texttt{}"><code>tt</code></button>
+        <span class="fmt-sep"></span>
+        <button data-fmt="heading" id="btnHeadingMenu" title="Insert chapter / section / subsection heading">§ ▾</button>
+        <button data-fmt="itemize" title="Bulleted list (itemize)">•≡</button>
+        <button data-fmt="enumerate" title="Numbered list (enumerate)">1≡</button>
+        <span class="fmt-sep"></span>
+        <button data-fmt="math" title="Inline math $...$">$x$</button>
+        <button data-fmt="equation" title="Numbered equation">∑</button>
+        <button data-fmt="align" title="Multi-line align environment">≡∑</button>
+        <button data-fmt="figure" title="Insert figure">🖼</button>
+        <button data-fmt="table" title="Insert booktabs table">▦</button>
+        <button data-fmt="csvtable" title="Convert CSV / Excel / Markdown to booktabs table">▦ CSV</button>
+        <button data-fmt="cite" title="Search &amp; insert citation [cite]">[cite]</button>
+        <button data-fmt="ref" title="Search &amp; insert cross-reference \ref / \eqref">↗ref</button>
+        <button data-fmt="footnote" title="Insert \footnote{}">fn</button>
+        <button data-fmt="link" title="Insert hyperlink \href{}{}">🔗</button>
+        <span class="fmt-sep"></span>
+        <button data-fmt="comment" title="Toggle comment (Cmd+/)">%</button>
+        <button data-fmt="oneclick" class="fmt-accent" style="font-weight:700" title="Instant 1-Click Master Auto-Corrector on selection or file (Cmd+Shift+K — Cmd+Z to undo)">⚡ 1-Click Fix</button>
+        <button data-fmt="polish" class="fmt-accent" title="Scholarly Style &amp; Grammar Editor — suggestions with rationale (strictly shields math, citations, refs &amp; numbers)">✨ Edit Prose</button>
+        <button data-fmt="autoformat" title="Auto-indent LaTeX environments cleanly">📐 Fmt</button>
+        <button data-fmt="foldtoggle" title="Fold / unfold block at cursor">⊟</button>
+        <div class="spacer"></div>
+        <button data-fmt="find" title="Find in file (Cmd+F)">🔍 Find</button>
+        <button data-fmt="replace" title="Find &amp; Replace in file (Cmd+Alt+F / Ctrl+H)">⇄ Replace</button>
+        <button data-fmt="goto" title="Go to line (Cmd+G)">Ln</button>
+        <button data-fmt="synctopdf" title="Sync cursor to PDF location (Cmd+Alt+→)">→PDF</button>
+      </div>
+      <div id="editorHost"></div>
+      <div id="imageView" class="image-view" hidden></div>
+      <div id="emptyEditor" class="empty" hidden>Select a source file from the left panel or press <kbd>⌘P</kbd>.</div>
+      <div class="statusbar">
+        <span id="stFile"></span>
+        <span id="stWords" class="st-pill" title="Live prose word count in current file (click for full manuscript breakdown)"></span>
+        <div class="spacer"></div>
+        <button class="st-btn" id="btnFontDec" title="Decrease editor font size">A−</button>
+        <button class="st-btn" id="btnFontInc" title="Increase editor font size">A＋</button>
+        <button class="st-btn" id="btnToggleWrap" title="Toggle line wrapping">↵ Wrap</button>
+        <span id="stCursor"></span>
+        <span id="stMain"></span>
+        <span id="stEngine"></span>
+      </div>
+    </section>
+    <div class="gutter" data-resize="pdf"></div>
+
+    <section id="pdfPane">
+      <div class="pdfbar">
+        <button class="icon" id="btnSyncToPdf" title="Jump from code cursor to PDF (Cmd+Alt+→)">→▣</button>
+        <button class="icon" id="btnSyncToCode" title="Jump from PDF view to source code (or double-click PDF)">▣←</button>
+        <span class="sep"></span>
+        <button class="icon" id="btnPrevPage" title="Previous page">‹</button>
+        <input id="pageInput" class="page-input" value="1"><span id="pageCount">/ 0</span>
+        <button class="icon" id="btnNextPage" title="Next page">›</button>
+        <span class="sep"></span>
+        <button class="icon" id="btnZoomOut" title="Zoom out">−</button>
+        <select id="zoomSelect">
+          <option value="fit-width">Fit width</option><option value="fit-page">Fit page</option>
+          <option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option>
+          <option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option>
+        </select>
+        <button class="icon" id="btnZoomIn" title="Zoom in">＋</button>
+        <span class="pdf-build-badge" id="pdfBuildBadge" hidden></span>
+        <div class="spacer"></div>
+        <input id="pdfFind" class="input sm" placeholder="Find in PDF…">
+        <button class="icon" id="btnPdfRotate" title="Rotate PDF pages 90° (great for landscape sidewaystable pages)">↻</button>
+        <button class="icon" id="btnPdfInvert" title="Toggle dark-mode PDF paper inversion">🌓</button>
+        <button class="icon" id="btnPdfFull" title="Toggle full-width PDF">⛶</button>
+      </div>
+      <div id="pdfScroll"><div id="pdfPages"><div class="empty">Press <b>Recompile</b> to build the PDF.</div></div></div>
+      <div id="compileOverlay" class="compiling" hidden><div class="spinner"></div> <span id="compileOverlayText">Compiling…</span></div>
+      <div id="logsView" hidden>
+        <div class="logs-head">
+          <div class="chips" id="logFilters">
+            <button data-f="all" class="active">All</button><button data-f="error">Errors <b id="cErr">0</b></button>
+            <button data-f="warning">Warnings <b id="cWarn">0</b></button><button data-f="typesetting">Typesetting <b id="cTyp">0</b></button>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn sm" id="btnRawLog">Raw log</button>
+          <button class="btn sm" id="btnCloseLogs">✕</button>
+        </div>
+        <div id="logList" class="log-list"></div>
+        <pre id="rawLog" class="raw-log" hidden></pre>
+        <div class="outputs"><b>Generated build files:</b> <span id="outputFiles"></span></div>
+      </div>
+    </section>
+    <div class="gutter" data-resize="chat" id="chatGutter" hidden></div>
+
+    <section id="chatPane" hidden>
+      <div class="chat-head">
+        <b>✦ Assistant</b>
+        <span id="ollamaDot" class="dot" title="Ollama status"></span>
+        <select id="modelSelect" title="Local model"></select>
+        <div class="spacer"></div>
+        <button class="icon" id="btnChatSettings" title="Assistant settings">⚙</button>
+        <button class="icon" id="btnChatClear" title="New conversation">🗑</button>
+        <button class="icon" id="btnChatClose" title="Close">✕</button>
+      </div>
+      <div id="chatSettings" class="chat-settings" hidden>
+        <label>Temperature <input type="number" id="optTemp" min="0" max="2" step="0.1" value="0.2"></label>
+        <label>Context size <input type="number" id="optCtx" min="2048" step="1024" value="16384"></label>
+        <label><input type="checkbox" id="optCtxFile" checked> Send current file</label>
+        <label><input type="checkbox" id="optCtxErr" checked> Send compile errors</label>
+        <label><input type="checkbox" id="optAutoFix"> Auto-apply edits</label>
+        <div class="hint">Tip: type <code>@</code> to attach another project file, e.g. <code>@refs.bib</code>.</div>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-quick" id="chatQuick">
+        <button data-q="fix">🩹 Fix errors</button>
+        <button data-q="explain">💡 Explain selection</button>
+        <button data-q="improve">✍️ Improve writing</button>
+        <button data-q="table">▦ Make table</button>
+        <button data-q="equation">∑ Write equation</button>
+        <button data-q="bibtex">📚 BibTeX from citation</button>
+        <button data-q="convert">⇄ Text → LaTeX</button>
+        <button data-q="figure">🖼 Figure code</button>
+      </div>
+      <div class="chat-input">
+        <div id="chatCtx" class="chat-ctx"></div>
+        <textarea id="chatText" rows="3" placeholder="Ask anything… (Enter to send, Shift+Enter for new line)"></textarea>
+        <div class="row">
+          <span class="hint" id="chatHint"></span>
+          <div class="spacer"></div>
+          <button class="btn" id="btnChatStop" hidden>■ Stop</button>
+          <button class="btn primary" id="btnChatSend">Send ➤</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+<div id="ctxMenu" class="menu ctx"></div>
+<div id="toasts"></div>
+
+<script src="vendor/cm/codemirror.js"></script>
+<script src="vendor/cm/mode/stex.js"></script>
+<script src="vendor/cm/addon/dialog/dialog.js"></script>
+<script src="vendor/cm/addon/search/searchcursor.js"></script>
+<script src="vendor/cm/addon/search/search.js"></script>
+<script src="vendor/cm/addon/search/jump-to-line.js"></script>
+<script src="vendor/cm/addon/scroll/annotatescrollbar.js"></script>
+<script src="vendor/cm/addon/search/matchesonscrollbar.js"></script>
+<script src="vendor/cm/addon/search/match-highlighter.js"></script>
+<script src="vendor/cm/addon/hint/show-hint.js"></script>
+<script src="vendor/cm/addon/edit/matchbrackets.js"></script>
+<script src="vendor/cm/addon/edit/closebrackets.js"></script>
+<script src="vendor/cm/addon/comment/comment.js"></script>
+<script src="vendor/cm/addon/selection/active-line.js"></script>
+<script src="vendor/cm/addon/fold/foldcode.js"></script>
+<script src="vendor/cm/addon/fold/foldgutter.js"></script>
+<script src="vendor/cm/addon/fold/brace-fold.js"></script>
+<script src="vendor/cm/addon/scroll/scrollpastend.js"></script>
+<script src="vendor/cm/keymap/vim.js"></script>
+<script src="vendor/cm/keymap/emacs.js"></script>
+<script src="vendor/cm/keymap/sublime.js"></script>
+<script src="vendor/pdfjs/pdf.min.js"></script>
+<script src="js/latex-data.js?v=4.3.0"></script>
+<script src="js/diff.js?v=4.3.0"></script>
+<script src="js/app.js?v=4.3.0"></script>
+<script src="js/editor.js?v=4.3.0"></script>
+<script src="js/viewer.js?v=4.3.0"></script>
+<script src="js/chat.js?v=4.3.0"></script>
+<script src="js/studio.js?v=4.3.0"></script>
+<script src="js/orchestra.js?v=4.5.0"></script>
+<script src="js/toolgrad.js?v=1.0.0"></script>
+<script src="js/graph_gravitas.js?v=1.0.0"></script>
+<script src="js/main.js?v=4.3.2"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+#!/usr/bin/env python3
+"""biber - Standalone offline biblatex (.bcf -> .bbl) processor for TeXPad 3.1.
+
+Supports:
+  * biber --version / -v / --help / -h
+  * --input-directory=<dir>, --output-directory=<dir>, --quiet / -q, --nolog, --debug
+  * Full XML parsing of biblatex .bcf control files (<bcf:bibdata>, <bcf:citekey>, <bcf:sortingtemplate>)
+  * Nested-brace BibTeX (.bib) parsing (@string macros, author/editor name splitting, date/year/pages/DOI/URL)
+  * Valid biblatex .bbl (auto-matching bcf/bbl version 3.1/3.2/3.3) + .blg log output
+"""
+import hashlib
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+BIBER_VERSION = "2.20"
+
+BCF_TO_BBL_VERSION = {
+    "3.11": "3.3",
+    "3.10": "3.2",
+    "3.9": "3.2",
+    "3.8": "3.2",
+    "3.7": "3.1",
+}
+
+
+def md5_hex(s):
+    return hashlib.md5(s.encode("utf-8")).hexdigest().upper()
+
+
+def parse_bib_file(bib_path):
+    """Parse a .bib file into {citekey_lower: (orig_key, entry_type, fields_dict)}."""
+    if not os.path.isfile(bib_path):
+        return {}, {}
+    with open(bib_path, encoding="utf-8", errors="replace") as f:
+        raw = f.read()
+
+    # Strip % comments outside braces (conservative line-start comments)
+    raw = re.sub(r"(?m)^\s*%.*$", "", raw)
+
+    strings = {
+        "jan": "January", "feb": "February", "mar": "March", "apr": "April",
+        "may": "May", "jun": "June", "jul": "July", "aug": "August",
+        "sep": "September", "oct": "October", "nov": "November", "dec": "December",
+    }
+    entries = {}
+    i, n = 0, len(raw)
+
+    while i < n:
+        at = raw.find("@", i)
+        if at < 0:
+            break
+        m = re.match(r"@\s*([A-Za-z]+)\s*([({])", raw[at:])
+        if not m:
+            i = at + 1
+            continue
+        etype = m.group(1).lower()
+        open_ch = m.group(2)
+        close_ch = ")" if open_ch == "(" else "}"
+        pos = at + m.end()
+        depth = 1
+        start_body = pos
+        in_quotes = False
+        while pos < n and depth > 0:
+            ch = raw[pos]
+            if ch == '"' and (pos == 0 or raw[pos - 1] != "\\"):
+                in_quotes = not in_quotes
+            elif not in_quotes:
+                if ch == open_ch or ch == "{":
+                    depth += 1 if (ch == open_ch or open_ch == "{") else 0
+                elif ch == close_ch or ch == "}":
+                    if open_ch == "{" and ch == "}":
+                        depth -= 1
+                    elif open_ch == "(" and ch == ")":
+                        depth -= 1
+            pos += 1
+        body = raw[start_body : max(start_body, pos - 1)].strip()
+        i = pos
+
+        if etype in ("comment", "preamble"):
+            continue
+        if etype == "string":
+            sm = re.match(r"([A-Za-z0-9_:-]+)\s*=\s*(.+)$", body, re.S)
+            if sm:
+                k = sm.group(1).strip().lower()
+                v = _clean_bib_val(sm.group(2).strip(), strings)
+                strings[k] = v
+            continue
+
+        comma = body.find(",")
+        if comma < 0:
+            continue
+        ckey = body[:comma].strip()
+        fields_str = body[comma + 1 :]
+        fields = _parse_bib_fields(fields_str, strings)
+        entries[ckey.lower()] = (ckey, etype, fields)
+
+    return entries, strings
+
+
+def _clean_bib_val(val, strings):
+    val = val.strip().rstrip(",").strip()
+    parts = _split_top_level(val, "#")
+    out = []
+    for p in parts:
+        p = p.strip()
+        if not p:
+            continue
+        if (p.startswith("{") and p.endswith("}")) or (p.startswith('"') and p.endswith('"')):
+            out.append(p[1:-1])
+        elif p.isdigit():
+            out.append(p)
+        else:
+            out.append(strings.get(p.lower(), p))
+    res = "".join(out)
+    res = re.sub(r"\s+", " ", res).strip()
+    return res
+
+
+def _split_top_level(s, sep):
+    out, cur, depth, in_q = [], [], 0, False
+    for idx, ch in enumerate(s):
+        if ch == '"' and (idx == 0 or s[idx - 1] != "\\"):
+            in_q = not in_q
+            cur.append(ch)
+        elif not in_q and ch == "{":
+            depth += 1
+            cur.append(ch)
+        elif not in_q and ch == "}":
+            depth = max(0, depth - 1)
+            cur.append(ch)
+        elif not in_q and depth == 0 and ch == sep:
+            out.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    if cur:
+        out.append("".join(cur))
+    return out
+
+
+def _parse_bib_fields(s, strings):
+    fields = {}
+    for item in _split_top_level(s, ","):
+        item = item.strip()
+        if not item or "=" not in item:
+            continue
+        eq = item.find("=")
+        fname = item[:eq].strip().lower()
+        fval = _clean_bib_val(item[eq + 1 :], strings)
+        if fname:
+            fields[fname] = fval
+    return fields
+
+
+def split_authors(raw_names):
+    """Split BibTeX 'and'-delimited author string into list of dicts {family, given, giveni}."""
+    if not raw_names:
+        return []
+    # Split on top-level ' and '
+    parts = []
+    cur, depth = [], 0
+    tokens = re.split(r"(\s+and\s+)", raw_names, flags=re.I)
+    buf = ""
+    for tok in tokens:
+        depth += tok.count("{") - tok.count("}")
+        if re.fullmatch(r"\s+and\s+", tok, flags=re.I) and depth <= 0:
+            if buf.strip():
+                parts.append(buf.strip())
+            buf = ""
+            depth = 0
+        else:
+            buf += tok
+    if buf.strip():
+        parts.append(buf.strip())
+
+    parsed = []
+    for p in parts:
+        p_clean = p.strip()
+        if p_clean.startswith("{") and p_clean.endswith("}"):
+            family = p_clean[1:-1].strip()
+            given = ""
+        elif "," in p_clean:
+            segs = [x.strip() for x in p_clean.split(",", 2)]
+            family = segs[0]
+            given = segs[-1] if len(segs) > 1 else ""
+        else:
+            words = p_clean.split()
+            family = words[-1] if words else p_clean
+            given = " ".join(words[:-1]) if len(words) > 1 else ""
+        giveni = ".~".join(w[0] for w in re.findall(r"[A-Za-z]+", given))
+        if giveni:
+            giveni += "."
+        parsed.append({"family": family, "given": given, "giveni": giveni})
+    return parsed
+
+
+def format_bbl_entry(ckey, etype, fields):
+    authors = split_authors(fields.get("author", ""))
+    editors = split_authors(fields.get("editor", ""))
+    year = fields.get("year") or ""
+    if not year and "date" in fields:
+        ym = re.match(r"(\d{4})", fields["date"])
+        if ym:
+            year = ym.group(1)
+
+    lines = [f"    \\entry{{{ckey}}}{{{etype}}}{{}}"]
+    for role, plist in (("author", authors), ("editor", editors)):
+        if plist:
+            lines.append(f"      \\name{{{role}}}{{{len(plist)}}}{{}}{{%" )
+            for p in plist:
+                nhash = md5_hex(p["family"] + "|" + p["given"])
+                parts = [f"family={{{p['family']}}}", f"familyi={{{p['family'][:1]}.}}"]
+                if p["given"]:
+                    parts.append(f"given={{{p['given']}}}")
+                    parts.append(f"giveni={{{p['giveni']}}}")
+                lines.append(f"        {{{{hash={nhash}}}{{%\n           " + ",\n           ".join(parts) + "}}%")
+            lines.append("      }")
+
+    for list_field in ("publisher", "institution", "organization", "location", "address"):
+        if list_field in fields:
+            target_lf = "location" if list_field == "address" else list_field
+            val = fields[list_field]
+            lines.append(f"      \\list{{{target_lf}}}{{1}}{{%\n        {{{val}}}%\n      }}")
+
+    field_map = {
+        "title": "title",
+        "journal": "journaltitle",
+        "journaltitle": "journaltitle",
+        "booktitle": "booktitle",
+        "volume": "volume",
+        "number": "number",
+        "issue": "issue",
+        "series": "series",
+        "edition": "edition",
+        "pages": "pages",
+        "doi": "doi",
+        "url": "url",
+        "eprint": "eprint",
+        "eprinttype": "eprinttype",
+        "archiveprefix": "eprinttype",
+        "note": "note",
+        "howpublished": "howpublished",
+        "isbn": "isbn",
+        "issn": "issn",
+    }
+    emitted_fields = set()
+    sort_author = authors[0]["family"] if authors else (editors[0]["family"] if editors else ckey)
+    sort_str = f"{sort_author} {year} {fields.get('title', '')}".strip()
+    lines.append(f"      \\strng{{namehash}}{{{md5_hex(sort_author)}}}")
+    lines.append(f"      \\strng{{fullhash}}{{{md5_hex(sort_str)}}}")
+    lines.append(f"      \\field{{sortinit}}{{{sort_str[:1].upper() or 'A'}}}")
+    lines.append(f"      \\field{{sortinithash}}{{{md5_hex(sort_str[:1].upper() or 'A')}}}")
+    if year:
+        lines.append(f"      \\field{{year}}{{{year}}}")
+    for src_f, dst_f in field_map.items():
+        if src_f in fields and dst_f not in emitted_fields:
+            v = fields[src_f]
+            if dst_f == "pages":
+                v = re.sub(r"(?<!-)-(?!-)", "--", v)
+            lines.append(f"      \\field{{{dst_f}}}{{{v}}}")
+            emitted_fields.add(dst_f)
+    lines.append("    \\endentry")
+    return "\n".join(lines), sort_str
+
+
+def parse_bcf(bcf_path):
+    tree = ET.parse(bcf_path)
+    root = tree.getroot()
+    bcf_ver = root.attrib.get("version", "3.10")
+    bbl_ver = BCF_TO_BBL_VERSION.get(bcf_ver, "3.2")
+
+    bib_files = []
+    citekeys = []
+    all_citations = False
+    sort_template = "nty"
+
+    for elem in root.iter():
+        tag = elem.tag.split("}")[-1]
+        if tag == "datasource" and elem.attrib.get("type") == "file":
+            if elem.text and elem.text.strip():
+                bib_files.append(elem.text.strip())
+        elif tag == "citekey":
+            if elem.text == "*":
+                all_citations = True
+            elif elem.text and elem.text.strip():
+                k = elem.text.strip()
+                if k not in citekeys:
+                    citekeys.append(k)
+        elif tag == "sortingtemplate" and elem.attrib.get("name"):
+            sort_template = elem.attrib["name"]
+
+    return bcf_ver, bbl_ver, bib_files, citekeys, all_citations, sort_template
+
+
+def find_file(name, search_dirs):
+    cands = [name] if os.path.splitext(name)[1] else [name + ".bib", name]
+    for d in search_dirs:
+        if not d:
+            continue
+        for c in cands:
+            p = os.path.join(d, c)
+            if os.path.isfile(p):
+                return p
+    return None
+
+
+def main():
+    args = sys.argv[1:]
+    if "--version" in args or "-v" in args:
+        print(f"biber version: {BIBER_VERSION}")
+        sys.exit(0)
+    if "--help" in args or "-h" in args or not args:
+        print(f"Usage: biber [options] <jobname[.bcf]> (biber {BIBER_VERSION})")
+        sys.exit(0)
+
+    in_dir = None
+    out_dir = None
+    quiet = False
+    nolog = False
+    positional = []
+
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a in ("-q", "--quiet"):
+            quiet = True
+        elif a == "--nolog":
+            nolog = True
+        elif a.startswith("--input-directory="):
+            in_dir = a.split("=", 1)[1]
+        elif a == "--input-directory" and i + 1 < len(args):
+            i += 1
+            in_dir = args[i]
+        elif a.startswith("--output-directory="):
+            out_dir = a.split("=", 1)[1]
+        elif a == "--output-directory" and i + 1 < len(args):
+            i += 1
+            out_dir = args[i]
+        elif a.startswith("-"):
+            pass
+        else:
+            positional.append(a)
+        i += 1
+
+    if not positional:
+        sys.exit(0)
+
+    target = positional[-1]
+    if target.endswith(".bcf"):
+        stem = os.path.splitext(os.path.basename(target))[0]
+        target_dir = os.path.dirname(target)
+    else:
+        stem = os.path.basename(target)
+        target_dir = os.path.dirname(target)
+
+    search_bcf_dirs = [out_dir, target_dir, in_dir, "."]
+    bcf_path = None
+    for d in search_bcf_dirs:
+        if d:
+            cand = os.path.join(d, stem + ".bcf")
+            if os.path.isfile(cand):
+                bcf_path = cand
+                break
+    if not bcf_path and os.path.isfile(target):
+        bcf_path = target
+
+    dest_dir = out_dir or (os.path.dirname(bcf_path) if bcf_path else ".") or "."
+    os.makedirs(dest_dir, exist_ok=True)
+    bbl_path = os.path.join(dest_dir, stem + ".bbl")
+    blg_path = os.path.join(dest_dir, stem + ".blg")
+
+    logs = [f"[0] Config.pm:308> INFO - This is Biber {BIBER_VERSION}"]
+    warnings = 0
+
+    if not bcf_path or not os.path.isfile(bcf_path):
+        msg = f"[1] Biber.pm:131> ERROR - Cannot find '{stem}.bcf'!"
+        logs.append(msg)
+        if not nolog:
+            with open(blg_path, "w", encoding="utf-8") as f:
+                f.write("\n".join(logs) + "\n")
+        if not quiet:
+            print("\n".join(logs))
+        sys.exit(2)
+
+    logs.append(f"[1] Config.pm:311> INFO - Logfile is '{blg_path}'")
+    logs.append(f"[2] Biber.pm:419> INFO - Reading '{bcf_path}'")
+
+    bcf_ver, bbl_ver, bib_files, citekeys, all_citations, sort_tpl = parse_bcf(bcf_path)
+
+    bib_search = [in_dir, os.path.dirname(bcf_path), "."]
+    for env_k in ("BIBINPUTS", "TEXINPUTS"):
+        if os.environ.get(env_k):
+            bib_search.extend(os.environ[env_k].split(os.pathsep))
+
+    db = {}
+    for bf in bib_files:
+        resolved = find_file(bf, bib_search)
+        if resolved:
+            logs.append(f"[3] Biber.pm:969> INFO - Found BibTeX data source '{resolved}'")
+            parsed, _ = parse_bib_file(resolved)
+            db.update(parsed)
+        else:
+            warnings += 1
+            logs.append(f"[3] Biber.pm:975> WARN - Cannot find data source '{bf}'")
+
+    if all_citations:
+        citekeys = [v[0] for v in db.values()]
+    logs.append(f"[4] Biber.pm:942> INFO - Found {len(citekeys)} citekeys in bib section 0")
+
+    rendered = []
+    for ck in citekeys:
+        hit = db.get(ck.lower())
+        if not hit:
+            warnings += 1
+            logs.append(f"[5] Utils.pm:410> WARN - I didn't find a database entry for '{ck}'")
+            continue
+        orig_k, etype, fields = hit
+        block, sort_s = format_bbl_entry(orig_k, etype, fields)
+        rendered.append((sort_s.lower(), block))
+
+    if sort_tpl != "none":
+        rendered.sort(key=lambda x: x[0])
+
+    bbl_lines = [
+        f"% $ biblatex auxiliary file $",
+        f"% $ biblatex bbl format version {bbl_ver} $",
+        "% Do not modify the above lines!",
+        "\\begingroup",
+        "\\makeatletter",
+        "\\@ifundefined{ver@biblatex.sty}",
+        "  {\\@latex@error",
+        "     {Missing 'biblatex' package}",
+        "     {The bibliography requires the 'biblatex' package.}",
+        "      \\aftergroup\\endinput}",
+        "  {}",
+        "\\endgroup",
+        "",
+        f"\\refsection{{0}}",
+        f"  \\datalist[entry]{{{sort_tpl}/global//global/global}}",
+    ]
+    for _, blk in rendered:
+        bbl_lines.append(blk)
+    bbl_lines.extend([
+        "  \\enddatalist",
+        "\\endrefsection",
+        "\\endinput",
+        "",
+    ])
+
+    with open(bbl_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(bbl_lines))
+
+    logs.append(f"[6] bbl.pm:660> INFO - Writing '{bbl_path}' with encoding 'UTF-8'")
+    logs.append(f"[7] bbl.pm:763> INFO - Output to {bbl_path}")
+    if warnings:
+        logs.append(f"[8] Biber.pm:131> WARN - WARNINGS: {warnings}")
+
+    if not nolog:
+        with open(blg_path, "w", encoding="utf-8") as f:
+            f.write("\n".join(logs) + "\n")
+    if not quiet:
+        print("\n".join(logs))
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# TeXPad local runtime configuration and ledgers
+config.json
+.gravitas_ledger.json
+.orchestra_runs.json
+.pdf_audit_cache.json
+.swarm_state.json
+.toolgrad_runs.json
+
+# LaTeX build artifacts and local project state
+.texpad/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp

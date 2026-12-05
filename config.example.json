@@ -1,0 +1,7 @@
+{
+  "port": 8765,
+  "projects_dir": "~/TeXPad Projects",
+  "ollama_url": "http://127.0.0.1:11434",
+  "open_browser": true,
+  "compile_timeout": 300
+}

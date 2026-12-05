@@ -1,0 +1,235 @@
+{
+ "meta": {
+  "title": "Weekly Research Meeting: SoAS Seminar Preparation and Poster 01 Readiness",
+  "short_title": "Weekly Meeting, Week 49 (1 to 5 December 2026)",
+  "subtitle": "This week the State-of-the-Art Seminar (SoAS) deck was aligned with the five report chapters, and the Biomedical and Health Informatics (BHI) conference poster entered final checks.",
+  "presenter": "Arpan Nishu",
+  "presenter_role": "PhD Scholar, Department of Biosciences and Bioengineering",
+  "supervisor": "Prof. Nanda Kishore",
+  "supervisor_role": "Department of Chemical Engineering",
+  "institute": "Indian Institute of Technology Guwahati",
+  "event": "Weekly Research Meeting",
+  "date": "5 December 2026",
+  "logo": "assets/institute_logo.png",
+  "sections": [
+   "Last Week",
+   "Progress",
+   "Evidence",
+   "Issues",
+   "Next Week"
+  ],
+  "glossary": {
+   "SoAS": "State-of-the-Art Seminar",
+   "IEEE": "Institute of Electrical and Electronics Engineers",
+   "BHI": "Biomedical and Health Informatics",
+   "RA": "Rheumatoid Arthritis",
+   "DAS28-ESR": "Disease Activity Score in 28 Joints with Erythrocyte Sedimentation Rate",
+   "ESR": "Erythrocyte Sedimentation Rate",
+   "TJC28": "Tender Joint Count over 28 joints",
+   "SJC28": "Swollen Joint Count over 28 joints",
+   "GH": "Patient Global Health on a 0 to 100 mm visual analogue scale",
+   "PRISMA": "Preferred Reporting Items for Systematic Reviews and Meta-Analyses"
+  },
+  "filename": "Lab_Meeting_2026-12-05_example"
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "kpis": [
+    {
+     "value": "5",
+     "label": "report chapters mirrored"
+    },
+    {
+     "value": "30",
+     "label": "slides, hard cap"
+    },
+    {
+     "value": "3",
+     "label": "tasks closed this week"
+    },
+    {
+     "value": "1",
+     "label": "decision needed"
+    }
+   ],
+   "notes": "Good morning, sir. This is my weekly update for the first week of December. I will cover what I committed to last week, what is finished, the evidence for it, one issue where I need your decision, and the plan for next week. The main outcome is that the seminar deck now follows the report chapter by chapter, so the committee can read the slides and the report side by side without finding mismatched numbers."
+  },
+  {
+   "type": "status",
+   "section": 1,
+   "kicker": "Progress · Week 49",
+   "headline": "Three of four committed tasks closed this week, and one is blocked on a figure licence",
+   "done": [
+    "SoAS deck rebuilt on the five report chapters, 30 slides",
+    "Poster 01 abstract trimmed to 250 words",
+    "DAS28-ESR worked example checked against the report"
+   ],
+   "doing": [
+    "Viva question bank: 6 of 10 answers drafted"
+   ],
+   "blocked": [
+    "Fig. 2.6 docking panel: publisher reuse permission pending"
+   ],
+   "source": "Weekly task log, 1 to 5 December 2026",
+   "notes": "Last week I committed to four tasks. Three are closed. The seminar deck is rebuilt so each slide maps to one report section, and it stays at thirty slides. The poster abstract is now within the two hundred and fifty word limit of the conference. I also rechecked the DAS28-ESR worked example so the slide and the report give the same value. The viva question bank is about sixty percent drafted. One item is blocked: the docking figure in Chapter 2 comes from a published paper, and I am waiting on reuse permission. I will come back to that on the issues slide."
+  },
+  {
+   "type": "progress",
+   "section": 1,
+   "kicker": "Progress · Work Stream Breakdown",
+   "headline": "Three work streams reached 100% completion while viva drafting sits at 60% and one figure awaits licence",
+   "items": [
+    {
+     "label": "SoAS deck rebuild",
+     "pct": 100,
+     "metric": "30 / 30 slides",
+     "status": "done",
+     "detail": "Mirrors all 5 report chapters"
+    },
+    {
+     "label": "Poster 01 abstract",
+     "pct": 100,
+     "metric": "250 words",
+     "status": "done",
+     "detail": "Within conference limit"
+    },
+    {
+     "label": "DAS28-ESR formula check",
+     "pct": 100,
+     "metric": "5.01 verified",
+     "status": "done",
+     "detail": "Matches Chapter 1 report"
+    },
+    {
+     "label": "Viva question bank",
+     "pct": 60,
+     "metric": "6 / 10 answers",
+     "status": "doing",
+     "detail": "Four answers left for Week 50"
+    },
+    {
+     "label": "Fig. 2.6 docking panel",
+     "pct": 15,
+     "metric": "Licence held",
+     "status": "blocked",
+     "detail": "Publisher permission pending"
+    }
+   ],
+   "banner": "Four of five deliverables advance on schedule; redrawing Fig. 2.6 removes the only blocker.",
+   "source": "Weekly task log, 1 to 5 December 2026",
+   "notes": "This visual progress breakdown shows exact completion across each work stream from Week 49. Three deliverables are at one hundred percent: the thirty-slide State-of-the-Art Seminar deck aligned to the five report chapters, the two hundred and fifty word Poster 01 abstract, and the verified DAS28-ESR worked calculation. The viva question bank is at sixty percent with six of ten answers drafted. Figure 2.6 sits at fifteen percent because publisher reuse permission has not arrived, so I will propose redrawing it as our own schematic."
+  },
+  {
+   "type": "hero",
+   "section": 2,
+   "kicker": "Evidence · Report Fig. 2.1",
+   "headline": "The literature screen now shows the same 148-reference corpus in the deck and in Chapter 2",
+   "image": "figures/fig_prisma_streams.png",
+   "fig_label": "Fig. 2.1",
+   "caption": "PRISMA screening streams and curated domain map",
+   "explanation": "The left panel traces database records through deduplication and screening; the right panel counts retained references per domain. The deck figure is the same file the report uses, so counts cannot drift.",
+   "tiles": [
+    {
+     "value": "148",
+     "label": "Curated references",
+     "color": "navy"
+    },
+    {
+     "value": "0",
+     "label": "Mismatched numbers",
+     "color": "emerald"
+    },
+    {
+     "value": "30",
+     "label": "Slides in total",
+     "color": "gold"
+    }
+   ],
+   "source": "SoAS report Section 2.1 and Fig. 2.1",
+   "notes": "This is the check I care most about. The literature figure in the deck is the same file as Figure 2.1 in the report, so the reference count of one hundred and forty-eight is identical in both. I went through every number on every slide and compared it with the report tables, and I found no mismatches after the rebuild. The deck stays at thirty slides: each of the five chapters gets its own block, then a conclusions slide, then two slides of hard viva questions with answers."
+  },
+  {
+   "type": "formula",
+   "section": 2,
+   "kicker": "Evidence · Report Section 1.2",
+   "headline": "The DAS28-ESR worked example gives 5.01, just below the 5.1 threshold for high disease activity",
+   "bands": [
+    {
+     "title": "Disease activity score in 28 joints",
+     "cite": "Prevoo et al. (1995), Arthritis & Rheumatism",
+     "eq": "DAS28-ESR = 0.56·√TJC28 + 0.28·√SJC28 + 0.70·ln(ESR) + 0.014·GH",
+     "symbols": "where TJC28 denotes tender joints out of 28, SJC28 denotes swollen joints out of 28, ESR denotes sedimentation rate in mm/h, and GH denotes patient global health from 0 to 100 mm.",
+     "example": "TJC28 = 6, SJC28 = 4, ESR = 30 mm/h, GH = 50 gives 1.37 + 0.56 + 2.38 + 0.70 = 5.01; values above 5.1 mean high activity."
+    }
+   ],
+   "source": "Prevoo et al. (1995); SoAS report Section 1.2",
+   "notes": "Here is the one formula I rechecked. DAS28 with ESR combines tender joints, swollen joints, the sedimentation rate and the patient global score. With six tender joints, four swollen joints, an ESR of thirty and a global score of fifty, the terms add to about five point zero one, which sits just under the high-activity threshold of five point one. The citation is the original Prevoo paper from 1995. The same example now appears in the report and on the slide."
+  },
+  {
+   "type": "asks",
+   "section": 3,
+   "kicker": "Issues · Decision needed",
+   "headline": "One decision is needed this week: redraw the docking figure or wait for reuse permission",
+   "items": [
+    {
+     "issue": "Fig. 2.6 docking panel is a published figure; reuse permission is still pending.",
+     "impact": "Seminar slides cannot be shared publicly while the licence is unresolved.",
+     "ask": "Approve redrawing Fig. 2.6 as our own schematic by Wednesday."
+    }
+   ],
+   "notes": "The only issue this week is the docking figure. It is taken from a published paper, and the publisher has not replied to my reuse request. If we wait, I cannot share the seminar slides outside the department. I suggest I redraw it as our own schematic, which takes about one day. I would like your approval to do that by Wednesday."
+  },
+  {
+   "type": "plan",
+   "section": 4,
+   "kicker": "Next week · Week 50",
+   "headline": "Next week closes the viva question bank and freezes the SoAS deck by 11 December",
+   "tasks": [
+    {
+     "task": "Redraw Fig. 2.6 docking schematic (if approved)",
+     "owner": "Arpan",
+     "due": "9 Dec",
+     "status": "planned"
+    },
+    {
+     "task": "Finish remaining 4 viva answers with report numbers",
+     "owner": "Arpan",
+     "due": "10 Dec",
+     "status": "on-track"
+    },
+    {
+     "task": "Freeze SoAS deck and share PDF with committee",
+     "owner": "Arpan",
+     "due": "11 Dec",
+     "status": "on-track"
+    },
+    {
+     "task": "Poster 01 print proof at A0 size",
+     "owner": "Arpan",
+     "due": "12 Dec",
+     "status": "at-risk"
+    }
+   ],
+   "banner": "Target for next meeting: seminar deck frozen and poster proof printed.",
+   "notes": "For next week I have four tasks. If you approve, I redraw the docking figure by Tuesday. I finish the last four viva answers by Wednesday, using only numbers from the report. On Thursday I freeze the seminar deck and send the PDF to the committee. The poster print proof is marked at risk because the print shop needs two working days, so I will send the file on Wednesday to be safe."
+  },
+  {
+   "type": "qa",
+   "section": 4,
+   "kicker": "Anticipated questions",
+   "headline": "Two likely supervisor questions are answered with numbers from this week's work",
+   "pairs": [
+    {
+     "q": "How do you know the slides and the report agree?",
+     "a": "Every slide number was checked against report tables; the deck reuses the report figure files, so values such as the 148-reference corpus cannot drift."
+    },
+    {
+     "q": "Why keep the deck at 30 slides?",
+     "a": "The seminar slot is 30 minutes; one slide per minute leaves the five chapters, one conclusions slide and two viva slides."
+    }
+   ],
+   "notes": "I added two questions I expect from you. First, how do I know the slides and report agree: I compared every number and reused the report figure files directly. Second, why thirty slides: the slot is thirty minutes, so one slide per minute is the budget. I am happy to take any other questions now."
+  }
+ ]
+}

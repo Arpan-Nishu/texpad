@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Drop-in standalone texcount CLI for TeXPad 2.0 (supports -inc, -total, -sum, recursive \\input/\\include)."""
+import os
+import re
+import sys
+
+
+def strip_comments(text):
+    return re.sub(r"(?<!\\)%[^\n]*", "", text)
+
+
+def load_recursive(filepath, base_dir, inc=True, seen=None):
+    if seen is None:
+        seen = set()
+    real = os.path.realpath(filepath)
+    if real in seen or not os.path.isfile(real):
+        return ""
+    seen.add(real)
+    with open(real, encoding="utf-8", errors="replace") as f:
+        raw = strip_comments(f.read())
+    # If root has \begin{document}, focus on document body
+    m_begin = re.search(r"\\begin\{document\}", raw)
+    m_end = re.search(r"\\end\{document\}", raw)
+    body = raw[m_begin.end() : m_end.start() if m_end else len(raw)] if m_begin else raw
+    if not inc:
+        return body
+
+    cur_dir = os.path.dirname(real)
+
+    def _repl(match):
+        rel = match.group(1).strip()
+        for root in (cur_dir, base_dir):
+            for cand in (os.path.join(root, rel), os.path.join(root, rel + ".tex")):
+                if os.path.isfile(cand):
+                    return "\n" + load_recursive(cand, base_dir, inc=True, seen=seen) + "\n"
+        return ""
+
+    return re.sub(r"\\(?:input|include|subfile)\{([^}]+)\}", _repl, body)
+
+
+def count_tex(text):
+    inline_math = len(re.findall(r"(?<!\\)\$[^$]+(?<!\\)\$|\\\(.+?\\\)", text, re.S))
+    disp_math = len(
+        re.findall(
+            r"\\\[.+?\\\]|\\begin\{(?:equation|align|gather|multline|eqnarray)\*?\}.+?\\end\{(?:equation|align|gather|multline|eqnarray)\*?\}",
+            text,
+            re.S,
+        )
+    )
+    floats = len(re.findall(r"\\begin\{(?:figure|table|algorithm)\*?\}", text))
+    headers = re.findall(r"\\(?:part|chapter|(?:sub)*section|paragraph)\*?\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", text)
+    header_words = sum(len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", re.sub(r"\\[A-Za-z@]+", " ", h))) for h in headers)
+    captions = re.findall(r"\\caption(?:\[[^\]]*\])?\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", text)
+    caption_words = sum(len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", re.sub(r"\\[A-Za-z@]+", " ", c))) for c in captions)
+
+    cleaned = re.sub(
+        r"\\\[.+?\\\]|\\begin\{(?:equation|align|gather|multline|eqnarray|tikzpicture|tabular|lstlisting|verbatim)\*?\}.+?\\end\{(?:equation|align|gather|multline|eqnarray|tikzpicture|tabular|lstlisting|verbatim)\*?\}",
+        " ",
+        text,
+        flags=re.S,
+    )
+    cleaned = re.sub(r"(?<!\\)\$[^$]+(?<!\\)\$|\\\(.+?\\\)", " ", cleaned, flags=re.S)
+    cleaned = re.sub(r"\\(?:cite\w*|ref|eqref|autoref|cref|Cref|label|includegraphics|bibliographystyle|bibliography|usepackage|documentclass)(?:\[[^\]]*\])?\{[^}]*\}", " ", cleaned)
+    cleaned = re.sub(r"\\[A-Za-z@]+\*?(?:\[[^\]]*\])?", " ", cleaned)
+    cleaned = re.sub(r"[{}~]", " ", cleaned)
+    total_words = len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", cleaned))
+    text_words = max(0, total_words - header_words - caption_words)
+    return {
+        "text_words": text_words,
+        "header_words": header_words,
+        "caption_words": caption_words,
+        "headers": len(headers),
+        "floats": floats,
+        "inline_math": inline_math,
+        "disp_math": disp_math,
+    }
+
+
+def main():
+    args = sys.argv[1:]
+    inc = "-inc" in args or "-merge" in args
+    files = [a for a in args if not a.startswith("-")]
+    if not files:
+        print("Usage: texcount [-inc] <file.tex>")
+        sys.exit(1)
+    for fn in files:
+        base_dir = os.path.dirname(os.path.abspath(fn))
+        merged = load_recursive(fn, base_dir, inc=inc)
+        c = count_tex(merged)
+        print("File: %s" % fn)
+        print("Words in text: %d" % c["text_words"])
+        print("Words in headers: %d" % c["header_words"])
+        print("Words outside text (captions, etc.): %d" % c["caption_words"])
+        print("Number of headers: %d" % c["headers"])
+        print("Number of floats/tables/figures: %d" % c["floats"])
+        print("Number of math inlines: %d" % c["inline_math"])
+        print("Number of math displayed: %d" % c["disp_math"])
+
+
+if __name__ == "__main__":
+    main()

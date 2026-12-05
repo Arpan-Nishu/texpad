@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use TeXPad Studio in your research workflow, please cite it using this metadata."
+title: "TeXPad Studio"
+version: 4.0.0
+date-released: 2026-12-05
+license: MIT
+authors:
+  - family-names: Nishu
+    given-names: Arpan
+    email: n.arpan@iitg.ac.in
+    affiliation: Indian Institute of Technology Guwahati
+keywords:
+  - latex
+  - academic-writing
+  - pptx
+  - slidekit
+  - synctex
+  - mcp

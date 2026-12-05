@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "git-skills-installer",
+  "sources": [
+    "https://github.com/skymanbp/sci-paper (SCIPAPER_STANDARD L0/L1/L2 scientific lexicon)",
+    "https://github.com/pliablepixels/slop-mop (zero-AI-slop, facts-only, zero-boasting rules)",
+    "https://github.com/adrianhaj/ste80 (ASD-STE100 80% Simplified Technical English swaps & rules)",
+    "https://github.com/puneethkotha/humanizer-workbench (3-stage pipeline & quantitative structural thresholds)",
+    "https://github.com/blader/humanizer (26-pattern Wikipedia Signs of AI Writing catalog)",
+    "https://github.com/dbhosbu-dotcom/renwei (51-rule book-scale consistency thresholds)"
+  ],
+  "sci_paper_l0_zero_target": {
+    "policy": "Zero tolerance in manuscript body prose (consequence_class = l0_target).",
+    "punctuation_zero_target": {
+      "em_dash_tokens": [
+        "—",
+        "---",
+        "\\textemdash"
+      ],
+      "replacement_guidance": "Use commas, parentheses, colons, semicolons, or separate clauses; use '--' for numeric ranges."
+    },
+    "tier_a_words_zero_target": {
+      "verbs": [
+        "delve",
+        "delves",
+        "delving",
+        "delved",
+        "leverages",
+        "leveraging",
+        "leveraged",
+        "pave",
+        "paves",
+        "paved",
+        "paving",
+        "shed",
+        "sheds",
+        "shedding",
+        "showcase",
+        "showcases",
+        "showcased",
+        "showcasing",
+        "utilizes",
+        "utilizing",
+        "underscore",
+        "underscores",
+        "underscored",
+        "underscoring"
+      ],
+      "adjectives_adverbs": [
+        "seamless",
+        "seamlessly",
+        "holistic",
+        "holistically",
+        "comprehensively",
+        "crucially",
+        "pivotal"
+      ],
+      "nouns": [
+        "tapestry",
+        "testament",
+        "realm",
+        "realms"
+      ],
+      "domain_exemptions": [
+        "landscape (exempt in scientific prose when used as an established domain term such as 'energy landscape' or 'detection landscape')"
+      ],
+      "regex": "(?i)\\b(?:delves?|delving|delved|leverages|leveraging|leveraged|paves?|paved|paving|sheds?|shedding|showcases?|showcased|showcasing|utiliz(?:ing|es)|seamless(?:ly)?|holistic(?:ally)?|comprehensively|crucially|underscor(?:e|es|ed|ing)|tapestry|testament|pivotal|realms?)\\b"
+    },
+    "tier_a_sentence_openers_zero_target": {
+      "phrases": [
+        "Recent advances in",
+        "Despite significant progress",
+        "With the advent of",
+        "In recent years",
+        "It is worth noting"
+      ],
+      "regex": "(?i)(?:^\\s*|(?<=[.!?])\\s+)(?:recent advances in|despite significant progress|with the advent of|in recent years|it is worth noting)"
+    },
+    "tier_a_paragraph_initial_connectors_zero_target": {
+      "connectors": [
+        "Importantly,",
+        "Interestingly,",
+        "Notably,",
+        "Crucially,"
+      ],
+      "regex": "^\\s*(?:Importantly|Interestingly|Notably|Crucially),"
+    },
+    "tier_b_per_heading_cap": {
+      "max_per_section_or_subsection": 1,
+      "words": [
+        "furthermore",
+        "moreover",
+        "additionally",
+        "robust",
+        "robustly",
+        "comprehensive",
+        "utilize",
+        "utilized",
+        "leverage",
+        "importantly",
+        "interestingly",
+        "notably",
+        "intricate",
+        "foster",
+        "fosters",
+        "fostering",
+        "fostered"
+      ],
+      "terms_of_art_exemptions_regex": "(?i)\\brobust(?=\\s+(?:estimators?|estimation|statistics?|regression)\\b)",
+      "regex": "(?i)\\b(?:furthermore|moreover|additionally|robust(?:ly)?|comprehensive|utilize|utilized|leverage|importantly|interestingly|notably|intricate|foster(?:s|ing|ed)?)\\b"
+    },
+    "stubborn_verb_replacements": {
+      "in order to": "to",
+      "aim to": "direct active verb (e.g., 'we estimate', 'we test')",
+      "facilitate": "enable",
+      "serves as": "is"
+    },
+    "l2_structural_advisories": {
+      "ing_tail_participles": [
+        "highlighting",
+        "underscoring",
+        "showcasing",
+        "emphasizing",
+        "emphasising",
+        "illustrating",
+        "demonstrating",
+        "signaling",
+        "signalling",
+        "revealing",
+        "reflecting"
+      ],
+      "ing_tail_regex": "(?i),\\s+(?:highlighting|underscoring|showcasing|emphasi[sz]ing|illustrating|demonstrating|signal[l]?ing|revealing|reflecting)\\b",
+      "colon_elaboration_note": "Avoid 'X: the rule that ...' appositive colons in body prose; rewrite as restrictive clause or two sentences.",
+      "announced_enumeration_note": "Avoid 'rests on three elements. First, ... Second, ... Third, ... These three requirements ...' template symmetry."
+    },
+    "edit_residue_and_absence_families": {
+      "self_history_strong": [
+        "previous draft",
+        "earlier draft",
+        "previous version",
+        "earlier version",
+        "supersedes",
+        "superseded",
+        "no longer",
+        "we tried",
+        "we switched",
+        "we abandoned",
+        "we replaced",
+        "we moved away from"
+      ],
+      "self_history_ordinary": [
+        "initially",
+        "originally",
+        "at first",
+        "now",
+        "currently",
+        "earlier",
+        "previously",
+        "corrected",
+        "revised",
+        "updated"
+      ],
+      "absence_strong": [
+        "never",
+        "nothing is",
+        "nothing was",
+        "none sees",
+        "none enters"
+      ],
+      "absence_ordinary": [
+        "carries no",
+        "carry no",
+        "carrying no",
+        "holds no",
+        "touches no",
+        "sees no",
+        "enters no",
+        "makes no",
+        "is not applied",
+        "are not applied",
+        "is not used",
+        "are not used",
+        "does not participate",
+        "do not participate"
+      ]
+    },
+    "scientific_preserve_guardrails": {
+      "calibrated_hedging_keep": [
+        "suggests",
+        "is consistent with",
+        "we hypothesize that",
+        "may indicate",
+        "appears to"
+      ],
+      "rules": [
+        "Never strengthen calibrated uncertainty ('suggests' -> 'proves') during de-AI editing.",
+        "Preserve passive voice when the actor is scientifically irrelevant ('Samples were normalized').",
+        "Preserve first-person plural 'we' in scientific prose.",
+        "Preserve all citations, equations, numbers, units, and formal definitions verbatim."
+      ]
+    }
+  },
+  "slop_mop_rules": {
+    "core_pillars": [
+      "facts_only: Never invent names, numbers, dates, quotes, or sources; never stretch a narrow finding into a broad claim.",
+      "no_boasting: Zero superlatives about the work ('excited to announce', 'stands as a testament', 'world-class'); pair every benchmark with its exact conditions.",
+      "plain_language: Prefer ordinary exact words, define terms on first use, keep one central idea per sentence, and give concrete examples for abstract mechanisms.",
+      "no_staging: Zero 'not X, but Y', zero throat-clearing openers, zero one-line dramatic closers, zero colon reveals, zero 'the key point is'.",
+      "human_cadence: Zero em-dashes, zero forced triads, zero synonym cycling ('elegant variation'), zero decorative bold labels on every bullet, zero chatbot wrappers."
+    ]
+  },
+  "ste80_simplified_technical_english": {
+    "pass_1": "Remove Wikipedia 26 Signs of AI Writing tells (staging, forced triads, em-dashes, stock AI words, puffery, chatbot residue).",
+    "pass_2": "Apply 80% ASD-STE100 clarity: <=20 words for procedural sentences, <=25 words for descriptive sentences, active voice, simple tenses, concrete verbs over nominalizations.",
+    "word_swaps": {
+      "utilize": "use",
+      "utilise": "use",
+      "leverage": "use",
+      "employ": "use",
+      "perform": "do",
+      "conduct": "do",
+      "accomplish": "do",
+      "facilitate": "help, let",
+      "ensure": "make sure",
+      "verify": "make sure",
+      "commence": "start",
+      "initiate": "start",
+      "terminate": "stop",
+      "eliminate": "remove",
+      "modify": "change",
+      "indicate": "show",
+      "demonstrate": "show",
+      "obtain": "get",
+      "acquire": "get",
+      "provide": "give",
+      "assist": "help",
+      "attempt": "try",
+      "retain": "keep",
+      "observe": "monitor, see",
+      "locate": "find",
+      "determine": "find",
+      "subsequently": "then",
+      "however": "but",
+      "therefore": "thus, as a result",
+      "hence": "thus",
+      "furthermore": "also",
+      "moreover": "also",
+      "additionally": "also",
+      "whereas": "but",
+      "via": "through",
+      "whether": "if",
+      "numerous": "many",
+      "adequate": "sufficient",
+      "identical": "same",
+      "simultaneously": "at the same time",
+      "prior to": "before",
+      "due to": "because of",
+      "in order to": "to",
+      "in the event that": "if",
+      "it is important to note": "(delete)",
+      "it's important to note": "(delete)",
+      "it should be noted": "(delete)",
+      "delve": "examine",
+      "robust": "strong, reliable",
+      "seamless": "(delete)",
+      "seamlessly": "(delete)",
+      "comprehensive": "full",
+      "crucial": "important",
+      "pivotal": "important",
+      "landscape": "field, area",
+      "realm": "field, area",
+      "showcase": "show",
+      "streamline": "simplify",
+      "empower": "let, help",
+      "harness": "use",
+      "foster": "help",
+      "underscore": "show",
+      "game-changer": "(delete)",
+      "tapestry": "(delete)",
+      "testament": "(delete) or say what it shows",
+      "elevate": "improve",
+      "unlock": "let, give",
+      "intricate": "complex",
+      "meticulous": "careful",
+      "vibrant": "(delete)",
+      "enhance": "improve",
+      "groundbreaking": "(fact or delete)",
+      "cutting-edge": "(fact or delete)",
+      "world-class": "(fact or delete)",
+      "best-in-class": "(fact or delete)",
+      "renowned": "(fact or delete)",
+      "stunning": "(delete)",
+      "breathtaking": "(delete)",
+      "serves as": "is",
+      "stands as": "is",
+      "boasts": "has",
+      "functions as": "is",
+      "operates as": "is",
+      "bolster": "support",
+      "garner": "get",
+      "interplay": "(say how the two affect each other)",
+      "quietly": "(delete, unless it is about sound)",
+      "enduring": "lasting, or delete",
+      "deep dive": "look, review",
+      "align with": "agree with, match",
+      "aligns with": "agrees with, matches",
+      "aligned with": "agreed with, matched"
+    },
+    "strict_mode_swaps": {
+      "need": "necessary (adj)",
+      "may": "can",
+      "might": "can",
+      "could": "can",
+      "should": "must",
+      "shall": "must",
+      "would": "will",
+      "since": "because",
+      "both": "the two",
+      "further": "more",
+      "additional": "more",
+      "acceptable": "permitted",
+      "main": "primary",
+      "portion": "part",
+      "required": "necessary",
+      "insert": "put",
+      "rotate": "turn",
+      "avoid": "prevent",
+      "follow": "obey",
+      "inspect": "examine",
+      "e.g.": "for example",
+      "i.e.": "that is",
+      "etc.": "and other"
+    }
+  },
+  "humanizer_workbench_pipeline": {
+    "stages": [
+      {
+        "stage": "REWRITE",
+        "temperature": 0.7,
+        "goal": "Replace AI vocabulary and filler phrases; apply target voice and structural clarity."
+      },
+      {
+        "stage": "REFINE",
+        "temperature": 0.45,
+        "goal": "Break uniform sentence and paragraph lengths without altering factual meaning."
+      },
+      {
+        "stage": "AUDIT",
+        "temperature": 0.3,
+        "goal": "Conservative final check for residual AI openers, triads, or rhythm uniformity."
+      }
+    ],
+    "structural_thresholds": {
+      "min_sentence_word_count_sd": 3.5,
+      "max_list_to_sentence_ratio": 0.4,
+      "max_em_dashes_per_passage": 2,
+      "flag_multiple_rule_of_three": true,
+      "min_paragraph_word_count_sd": 10.0,
+      "flagged_sentence_openers": [
+        "in conclusion,",
+        "to summarize,",
+        "in summary,",
+        "furthermore,",
+        "moreover,",
+        "additionally,",
+        "it is worth noting",
+        "it is important",
+        "importantly,",
+        "notably,",
+        "interestingly,",
+        "essentially,",
+        "ultimately,",
+        "overall,",
+        "in essence,",
+        "as a result,",
+        "consequently,"
+      ]
+    },
+    "style_presets": [
+      "professional",
+      "academic",
+      "technical",
+      "casual",
+      "founder",
+      "storytelling"
+    ]
+  },
+  "renwei_longform_consistency_summary": {
+    "basis_chars": 130000,
+    "metric_ids": [
+      "em_dash_overuse",
+      "strawman_negation_density",
+      "box_template_rigidity",
+      "transition_cadence_repetition",
+      "colon_density",
+      "rule_of_three_overuse",
+      "human_warmth_density",
+      "de_zi_chain",
+      "sentence_length_rhythm",
+      "structural_weight_balance",
+      "metaphor_domain_consistency",
+      "anthropomorphism",
+      "plain_vs_vivid_ratio"
+    ],
+    "english_transferable_checks": [
+      "Track whole-document thesis drift, cross-chapter contradictions, and metaphor-domain collisions (<=3 core metaphor domains).",
+      "Keep core argument/methodology >=60% of manuscript weight and elementary background <=15%.",
+      "Prevent consecutive long-sentence runs (>3 consecutive long sentences) and paragraph-ending cadence repetition."
+    ]
+  }
+}

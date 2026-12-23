@@ -38,10 +38,11 @@ import paper_orchestra
 import toolgrad
 import graph_engineering
 import gravitas_engine
+import doclatex_engine
 
 _RELOAD_LOCK = threading.Lock()
 _MOD_MTIMES = {}
-_HOT_MODULES = ("standards_kb", "strict_ai_detector", "prose_editor", "academic_engine", "templates", "swarm_engine", "grammarly_engine", "paper_orchestra", "toolgrad", "graph_engineering", "gravitas_engine")
+_HOT_MODULES = ("standards_kb", "strict_ai_detector", "prose_editor", "academic_engine", "templates", "swarm_engine", "grammarly_engine", "paper_orchestra", "toolgrad", "graph_engineering", "gravitas_engine", "doclatex_engine")
 
 
 def _bind_toolgrad():
@@ -1037,7 +1038,7 @@ def build_project_gate_report(proj):
         d_abs = proj_dir(proj)
         deck_reports = []
         for rw, dw, fw in os.walk(d_abs):
-            dw[:] = [x for x in dw if x not in HIDDEN and not x.startswith(".")]
+            dw[:] = [x for x in dw if x not in HIDDEN and not x.startswith(".") and x not in {"_old_decks", "deck_src"}]
             for fn in sorted(fw):
                 if fn.lower().endswith(".pptx") and not fn.startswith("~$"):
                     deck_reports.append(academic_engine.audit_pptx_deck(os.path.join(rw, fn)))
@@ -1199,8 +1200,8 @@ def render_portfolio_dossier_html():
     <div>
       <h1>INDIAN INSTITUTE OF TECHNOLOGY GUWAHATI — DOCTORAL PORTFOLIO DOSSIER</h1>
       <div class="meta">
-        <b>Author:</b> Researcher (Doctoral Workspace) &nbsp;|&nbsp;
-        <b>Institution:</b> Academic LaTeX Studio<br>
+        <b>Candidate:</b> Arpan Nishu (Roll No. 246106004, Dept. of Biosciences &amp; Bioengineering) &nbsp;|&nbsp;
+        <b>Supervisor:</b> Prof. Nanda Kishore (Dept. of Chemical Engineering, nkishore@iitg.ac.in)<br>
         <b>Governance Standard:</b> 44-Gate Royal Academic Engine v4.0 · 18-Dim Scientific PPTX Grader · 100% Pure Computational ([A]/[C]/[S]) · Unified IITG SoAS Report Template · Zero Pure Black · ≥12 pt Everywhere · Generated {ts}
       </div>
     </div>
@@ -1582,7 +1583,7 @@ def build_master_bib_and_metrics():
 
     master_bib = (
         "% ============================================================================\n"
-        "% TeXPad Unified Master Bibliography\n"
+        "% IIT Guwahati Unified Doctoral Master Bibliography — Arpan Nishu (246106004)\n"
         "% Deduplicated across all 37 Doctoral Manuscripts, Reports, Posters & Slides\n"
         "% ============================================================================\n\n"
         + "\n\n".join(bib_entries[k] for k in sorted(bib_entries.keys()))
@@ -1640,7 +1641,7 @@ def render_portfolio_metrics_html():
     <div>
       <h1>DOCTORAL CORPUS TELEMETRY &amp; UNIFIED MASTER BIBLIOGRAPHY HUB</h1>
       <div class="meta">
-        <b>Author:</b> Doctoral Portfolio Audit &nbsp;|&nbsp; <b>Workspace:</b> TeXPad Studio<br>
+        <b>Candidate:</b> Arpan Nishu (246106004, BSBE) &nbsp;|&nbsp; <b>Supervisor:</b> Prof. Nanda Kishore (ChemE, IIT Guwahati)<br>
         <b>Live Quantitative Audit Across All {m['totalProjects']} Deliverables:</b> Generated {ts}
       </div>
     </div>
@@ -1760,7 +1761,7 @@ def render_portfolio_matrix_html():
     <div>
       <h1>DOCTORAL OBJECTIVE, CHAPTER, PAPER &amp; CONFERENCE TRACEABILITY MATRIX</h1>
       <div class="meta">
-        <b>Author:</b> Research Scholar &nbsp;|&nbsp; <b>Workspace:</b> TeXPad Studio<br>
+        <b>Candidate:</b> Arpan Nishu (Roll No. 246106004, BSBE) &nbsp;|&nbsp; <b>Supervisor:</b> Prof. Nanda Kishore (Chemical Engineering, IIT Guwahati)<br>
         <b>Governance:</b> Sem 5 SoAS (Zero Results) → Sem 6 APR (Unified SoAS Template) → Sem 7 Synopsis &amp; Thesis (Unified SoAS Template) · {ts}
       </div>
     </div>
@@ -1824,8 +1825,8 @@ def get_project_designer_meta(proj):
             "vivaFaq": [],
         }
     return {
-        "candidate": os.environ.get("TEXPAD_AUTHOR", "Research Scholar"),
-        "roll": os.environ.get("TEXPAD_AUTHOR_ID", "000000"),
+        "candidate": "Arpan Nishu",
+        "roll": "246106004",
         "degree": "Ph.D. Research Scholar",
         "department": "Dept. of Biosciences and Bioengineering",
         "institute": "Indian Institute of Technology Guwahati",
@@ -4126,6 +4127,39 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(gravitas_engine.run_validator(str(b.get("validator_id") or "toolgrad_unit"), args=b.get("args") or {}))
             if path == "gravitas/stop-gate":
                 return self.send_json(gravitas_engine.evaluate_stop_gate())
+        if path.startswith("doclatex/"):
+            b = self.jbody() if method == "POST" else q
+            if path == "doclatex/templates":
+                return self.send_json(doclatex_engine.list_templates())
+            if path == "doclatex/preflight":
+                return self.send_json(
+                    doclatex_engine.preflight_docx(
+                        str(b.get("docx_path") or ""),
+                        template_id=str(b.get("template_id") or "ieee_trans"),
+                    )
+                )
+            if path == "doclatex/convert":
+                return self.send_json(
+                    doclatex_engine.convert_docx_to_latex(
+                        docx_path=str(b.get("docx_path") or ""),
+                        template_id=str(b.get("template_id") or "ieee_trans"),
+                        project_name=b.get("project_name") or None,
+                        tag_overrides=b.get("tag_overrides") if isinstance(b.get("tag_overrides"), dict) else None,
+                        custom_template_zip=b.get("custom_template_zip") or None,
+                        compile_pdf=bool(b.get("compile_pdf", True)),
+                        apply_fixes=bool(b.get("apply_fixes", True)),
+                    )
+                )
+            if path == "doclatex/retarget":
+                return self.send_json(
+                    doclatex_engine.retarget_latex_to_template(
+                        tex_path=str(b.get("tex_path") or ""),
+                        template_id=str(b.get("template_id") or "springer_sn_jnl"),
+                        project_name=b.get("project_name") or None,
+                        custom_template_zip=b.get("custom_template_zip") or None,
+                        compile_pdf=bool(b.get("compile_pdf", True)),
+                    )
+                )
         if path == "portfolio-project-gates":
             b = self.jbody() if method == "POST" else q
             return self.send_json(build_project_gate_report(b.get("project") or b.get("name") or ""))

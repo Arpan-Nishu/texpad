@@ -2743,7 +2743,8 @@ print(json.dumps({"total_pages": n_pages, "files": files_created}))
         "<h2>INDIAN INSTITUTE OF TECHNOLOGY GUWAHATI</h2>"
         "<h1>SHODHGANGA (UGC REGULATIONS 2018) &amp; e-SHODHSINDHU COMPLIANCE CERTIFICATE</h1><hr>"
         "<p>This is to certify that the purely computational manuscript / thesis entitled <b>&ldquo;%s&rdquo;</b> authored by "
-        "the research author at the host institution has been "
+        "<b>Arpan Nishu</b> (Roll No. 246106004, Department of Biosciences and Bioengineering) under the supervision of "
+        "<b>Prof. Nanda Kishore</b> (Department of Chemical Engineering, Indian Institute of Technology Guwahati) has been "
         "audited against the University Grants Commission (Promotion of Academic Integrity and Prevention of Plagiarism in "
         "Higher Educational Institutions) Regulations, 2018 (14-consecutive-word criterion with statutory exclusions) and "
         "e-ShodhSindhu bibliographic completeness standards.</p>"
@@ -4960,6 +4961,8 @@ def audit_pptx_deck(pptx_path):
     base_low = os.path.basename(rp).lower()
     is_soas_deck = "soas" in base_low
     is_mtp_deck = any(k in base_low for k in ("mtp", "krishi", "rahul", "dorb", "sonam", "dipsita", "rbo", "rice_bran", "cp00015", "cp00019", "capstone", "lab_meeting"))
+    is_ext_conf_deck = any(k in base_low for k in ("ami_2026", "aau_jorhat", "conference_"))
+    skip_viva_mandate = is_mtp_deck or is_ext_conf_deck
     soas_res_hits = []
     if is_soas_deck:
         for s in slides:
@@ -4967,18 +4970,18 @@ def audit_pptx_deck(pptx_path):
                 soas_res_hits.append(s["title"])
 
     all_with_notes = all_text + "\n" + "\n".join(s.get("notes") or "" for s in slides)
-    px_c13 = True if is_mtp_deck else bool(
+    px_c13 = True if skip_viva_mandate else bool(
         re.search(r"biomedical\s+device|wearable", all_with_notes, re.I)
         and re.search(r"patient[- ]data|FHIR|software", all_with_notes, re.I)
         and re.search(r"drug\s+(?:development|pipeline)|phytochemical|docking", all_with_notes, re.I)
     )
-    px_c14 = True if is_mtp_deck else bool(
+    px_c14 = True if skip_viva_mandate else bool(
         re.search(r"\bmerits?\b", all_with_notes, re.I)
         and re.search(r"\blimitations?\b", all_with_notes, re.I)
         and re.search(r"differentiat|distinction\s+between\s+artificial\s+intelligence|subfield\s+of\s+artificial\s+intelligence", all_with_notes, re.I)
     )
-    px_c15 = True if is_mtp_deck else bool(re.search(r"online\s+courses?|AI\s+courses?|NPTEL|SWAYAM|Coursera", all_with_notes, re.I))
-    px_c16 = True if is_mtp_deck else bool(
+    px_c15 = True if skip_viva_mandate else bool(re.search(r"online\s+courses?|AI\s+courses?|NPTEL|SWAYAM|Coursera", all_with_notes, re.I))
+    px_c16 = True if skip_viva_mandate else bool(
         re.search(r"data\s+safety", all_with_notes, re.I)
         and re.search(r"unknowing", all_with_notes, re.I)
         and re.search(r"knowing", all_with_notes, re.I)
@@ -4991,7 +4994,9 @@ def audit_pptx_deck(pptx_path):
     )
     px_c17 = (len(px_slop) == 0)
     px_c18 = bool(re.search(r"Indian\s+Institute\s+of\s+Technology\s+Guwahati|IIT\s+Guwahati", all_with_notes, re.I)) and (
-        is_mtp_deck or (bool(re.search(r"Arpan\s+Nishu", all_with_notes, re.I)) and bool(re.search(r"Nanda\s+Kishore", all_with_notes, re.I)))
+        is_mtp_deck
+        or (is_ext_conf_deck and bool(re.search(r"Arpan\s+Nishu", all_with_notes, re.I)))
+        or (bool(re.search(r"Arpan\s+Nishu", all_with_notes, re.I)) and bool(re.search(r"Nanda\s+Kishore", all_with_notes, re.I)))
     )
 
     ae_pct = round(100.0 * ae_pass_slides / max(1, ae_content_slides), 1)

@@ -10,8 +10,6 @@ Central machine-readable training constitution powering:
 Compatible with Python 3.9+ standard library (zero third-party dependencies).
 """
 
-import os
-
 TEXPAD_STANDARDS_VERSION = "4.3.0"
 
 ROYAL_ACADEMIC_PALETTE = {
@@ -205,8 +203,8 @@ SUPERVISOR_ARTHRITIS_AIML_MANDATE = {
 
 WRITING_MD_STANDARDS = {
     "source": "https://github.com/Anbeeld/WRITING.md",
-    "local_ruleset": os.path.expanduser("~/TeXPad Projects/WRITING.md"),
-    "skill_path": os.path.expanduser("~/.gemini/config/skills/writing/SKILL.md"),
+    "local_ruleset": "/Users/arpannishu/TeXPad Projects/WRITING.md",
+    "skill_path": "/Users/arpannishu/.gemini/config/skills/writing/SKILL.md",
     "precedence": [
         "1. Truth, factual accuracy, academic ethics, and non-negotiable safeguards",
         "2. Explicit user and supervisor instructions (IEEE Index Terms, 14pt upright TNR across text & formulas)",

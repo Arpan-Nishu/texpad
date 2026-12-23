@@ -432,6 +432,55 @@ TOOLS_SPEC = [
             "properties": {},
         },
     },
+    {
+        "name": "texpad_doclatex_templates",
+        "description": "List all built-in deterministic DocLaTeX journal templates (IEEE Transactions, IEEE Access, Springer Nature, Elsevier, Wiley, MDPI, IJITCS, Nature, ACM, IITG) with zero-AI privacy guarantee.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "texpad_doclatex_preflight",
+        "description": "Run DocLaTeX's 6 automatic pre-flight checks (figures, highlights/comments, structure/tagging, table captions, page-edge overflow, OMML math/citations) on a .docx manuscript without sending anything to AI.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "docx_path": {"type": "string", "description": "Absolute path to the source .docx manuscript."},
+                "template_id": {"type": "string", "description": "Target template ID (default 'ieee_trans')."},
+            },
+            "required": ["docx_path"],
+        },
+    },
+    {
+        "name": "texpad_doclatex_convert",
+        "description": "Deterministically convert a Word (.docx) manuscript into a target academic journal LaTeX template (.tex, extracted PNG figures, compiled PDF, and portal-ready .zip with SHA256SUMS) with zero AI rewriting.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "docx_path": {"type": "string", "description": "Absolute path to the source .docx file."},
+                "template_id": {"type": "string", "description": "Journal template ID (e.g., ieee_trans, ieee_access, springer_sn_jnl, elsevier_elsarticle, wiley, mdpi, ijitcs, nature_portfolio, acm_sigconf, iitg_thesis_soas)."},
+                "project_name": {"type": "string", "description": "Optional TeXPad project folder name."},
+                "custom_template_zip": {"type": "string", "description": "Optional path to a custom publisher .zip template (.cls/.bst/.sty)."},
+                "tag_overrides": {"type": "object", "description": "Optional dict mapping block index -> role override (title, abstract, section, subsection, table_caption, reference_item)."},
+                "compile_pdf": {"type": "boolean", "description": "Compile PDF via pdflatex (default true)."},
+                "apply_fixes": {"type": "boolean", "description": "Apply one-click layout overflow/table fixes (default true)."},
+            },
+            "required": ["docx_path"],
+        },
+    },
+    {
+        "name": "texpad_doclatex_retarget",
+        "description": "Switch an existing LaTeX (.tex) manuscript directly into a new journal template (e.g., IEEE -> Springer Nature / Elsevier / Wiley / MDPI / custom .zip) deterministically with zero AI alteration.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tex_path": {"type": "string", "description": "Absolute path to the existing .tex manuscript."},
+                "template_id": {"type": "string", "description": "Target journal template ID."},
+                "project_name": {"type": "string", "description": "Optional TeXPad project folder name."},
+                "custom_template_zip": {"type": "string", "description": "Optional path to a custom publisher .zip template."},
+                "compile_pdf": {"type": "boolean", "description": "Compile PDF via pdflatex (default true)."},
+            },
+            "required": ["tex_path", "template_id"],
+        },
+    },
 ]
 
 
@@ -777,6 +826,35 @@ def _handle_tool(name, args):
 
     if name == "texpad_gravitas_stop_gate":
         return texpad_core.gravitas_engine.evaluate_stop_gate()
+
+    if name == "texpad_doclatex_templates":
+        return texpad_core.doclatex_engine.list_templates()
+
+    if name == "texpad_doclatex_preflight":
+        return texpad_core.doclatex_engine.preflight_docx(
+            docx_path=(args.get("docx_path") or "").strip(),
+            template_id=(args.get("template_id") or "ieee_trans").strip(),
+        )
+
+    if name == "texpad_doclatex_convert":
+        return texpad_core.doclatex_engine.convert_docx_to_latex(
+            docx_path=(args.get("docx_path") or "").strip(),
+            template_id=(args.get("template_id") or "ieee_trans").strip(),
+            project_name=args.get("project_name") or None,
+            tag_overrides=args.get("tag_overrides") if isinstance(args.get("tag_overrides"), dict) else None,
+            custom_template_zip=args.get("custom_template_zip") or None,
+            compile_pdf=bool(args.get("compile_pdf", True)),
+            apply_fixes=bool(args.get("apply_fixes", True)),
+        )
+
+    if name == "texpad_doclatex_retarget":
+        return texpad_core.doclatex_engine.retarget_latex_to_template(
+            tex_path=(args.get("tex_path") or "").strip(),
+            template_id=(args.get("template_id") or "springer_sn_jnl").strip(),
+            project_name=args.get("project_name") or None,
+            custom_template_zip=args.get("custom_template_zip") or None,
+            compile_pdf=bool(args.get("compile_pdf", True)),
+        )
 
     raise ValueError("Unknown tool: %s" % name)
 

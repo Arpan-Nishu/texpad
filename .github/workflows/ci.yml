@@ -23,4 +23,4 @@ jobs:
         run: |
           python tests/test_graph_and_gravitas.py
           python tests/test_toolgrad.py
-          python tests/test_paper_orchestra.py
+          python tests/test_ci_core.py

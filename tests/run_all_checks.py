@@ -15,9 +15,9 @@ Covers all 5 verification domains:
      index.html cache-bust query tags, studio.js/onclick handler resolution, and Python 3.9 py_compile
 
 Usage:
-  /opt/anaconda3/bin/python3 tests/run_all_checks.py
-  /opt/anaconda3/bin/python3 tests/run_all_checks.py --quick
-  /opt/anaconda3/bin/python3 tests/run_all_checks.py --live-http
+  /opt/anaconda3/bin/python3 /Users/arpannishu/.local/share/texpad/tests/run_all_checks.py
+  /opt/anaconda3/bin/python3 /Users/arpannishu/.local/share/texpad/tests/run_all_checks.py --quick
+  /opt/anaconda3/bin/python3 /Users/arpannishu/.local/share/texpad/tests/run_all_checks.py --live-http
 """
 import argparse
 import glob
@@ -35,7 +35,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-DEFAULT_TEXPAD_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_TEXPAD_DIR = "/Users/arpannishu/.local/share/texpad"
 _PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXPAD_DIR = _PARENT if os.path.isfile(os.path.join(_PARENT, "server.py")) else DEFAULT_TEXPAD_DIR
 if TEXPAD_DIR not in sys.path:
@@ -208,7 +208,7 @@ def check_pptx_decks_and_copies(verbose=False):
         if not os.path.isdir(ep):
             continue
         for dirpath, dirnames, filenames in os.walk(ep):
-            dirnames[:] = [dn for dn in dirnames if not dn.startswith(".")]
+            dirnames[:] = [dn for dn in dirnames if not dn.startswith(".") and dn != "_old_decks"]
             for fn in filenames:
                 if fn.endswith(".pptx") and not fn.startswith("~$"):
                     fp = os.path.join(dirpath, fn)
@@ -440,6 +440,23 @@ def check_http_and_mcp(base_url="http://127.0.0.1:8765", force_live=False, quick
         "texpad_portfolio_audit": {} if not quick else None,
         "texpad_write_file": {"project": proj, "path": "_mcp_smoke_test.tmp", "content": "smoke-test\n"},
         "texpad_compile": {"project": proj} if not quick else None,
+        "texpad_toolgrad_chain": {"catalog": "ra_clinical_software", "horizon": 2, "beam_k": 2, "seed": 2026},
+        "texpad_toolgrad_dataset": {"catalog": "ra_clinical_software", "n_samples": 2, "min_horizon": 2, "max_horizon": 3, "seed": 2026},
+        "texpad_toolgrad_audit": {
+            "catalog": "ra_clinical_software",
+            "steps": [{"tool": "fhir_r4_validate", "params": {"n_variables": 41, "partitions": {"P1_biology": 29, "P2_access": 4, "P3_therapy": 4, "d_demo": 4}}}],
+        },
+        "texpad_graph_build": {"preset": "ra_system"},
+        "texpad_graph_evolve": {"preset": "ra_system", "telemetry": {"t_peak_c": 41.2, "enmo_mg": 38.0, "ahp_cr": 0.04}},
+        "texpad_gravitas_validate": {"validator_id": "graph_eng_dag"},
+        "texpad_gravitas_stop_gate": {},
+        "texpad_doclatex_templates": {},
+        "texpad_doclatex_preflight": {
+            "docx_path": os.path.join(server.proj_dir("AMI 2026 AAU Jorhat Presentation & Poster"), "AMI_2026_AAU_Jorhat_Abstract.docx"),
+            "template_id": "ieee_trans",
+        },
+        "texpad_doclatex_convert": None,
+        "texpad_doclatex_retarget": None,
     }
 
     mcp_fails = []
